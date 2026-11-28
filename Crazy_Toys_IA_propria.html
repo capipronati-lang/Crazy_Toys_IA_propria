@@ -249,7 +249,7 @@ body.isadmin #aib,body.isadmin #aip{display:none!important}
   <div class="brand"><span class="lg" role="img" aria-label="Logo Crazy Toys"></span><div><div class="logo" style="font-size:1.5rem;line-height:1.1">Crazy Toys</div><small style="color:var(--mut)">Painel do administrador</small></div></div>
   <a href="#" id="voltar" class="btn sm" style="background:#ffffff18;color:var(--tx);box-shadow:none">Ver site</a>
  </div>
- <div class="row tabs"><button class="chip on" data-tab="tabP">Pedidos</button><button class="chip" data-tab="tabC">Produtos</button><button class="chip" data-tab="tabF">Financeiro</button><button class="chip" data-tab="tabA">Assistente</button></div>
+ <div class="row tabs"><button class="chip on" data-tab="tabP">Pedidos</button><button class="chip" data-tab="tabC">Produtos</button><button class="chip" data-tab="tabF">Financeiro</button><button class="chip" data-tab="tabG">Gastos e lucro</button><button class="chip" data-tab="tabA">Assistente</button></div>
  <div id="tabP">
   <div class="stats" id="stats"></div>
   <div class="tool"><input id="q" placeholder="Buscar por nome, número do pedido ou ideia..."><button class="btn sm" id="csv">Exportar CSV</button></div>
@@ -269,7 +269,8 @@ body.isadmin #aib,body.isadmin #aip{display:none!important}
   <h3 class="sec">Evolução por mês</h3><div id="fbars" class="bars"></div>
   <h3 class="sec" style="margin-top:22px">Lançamentos</h3><div id="flist" class="flist"></div>
  </div>
- <div id="tabA" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Assistente do negócio</h3><p class="sub">Pergunte sobre vendas, preços, divulgação e finanças. Ele usa os seus pedidos, produtos e lançamentos para dar dicas.</p>
+ <div id="tabG" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Gastos e lucro da empresa</h3><p class="sub">Entradas − saídas − perdas = lucro. Pedidos marcados como pagos entram nas entradas. Lançamentos ficam no Financeiro.</p><div id="profit"></div></div></div>
+<div id="tabA" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Assistente do negócio</h3><p class="sub">Pergunte sobre vendas, preços, divulgação e finanças. Ele usa os seus pedidos, produtos e lançamentos para dar dicas.</p>
   <div class="row" id="sg" style="margin-bottom:12px"><button class="chip" data-q="Dê dicas para eu vender mais">Dicas para vender mais</button><button class="chip" data-q="Faça um resumo do meu negócio hoje">Resumo do negócio</button><button class="chip" data-q="Como posso reduzir minhas perdas?">Reduzir perdas</button><button class="chip" data-q="Dê ideias de posts para o Instagram da Crazy Toys">Ideias para o Instagram</button><button class="chip" data-q="Como posso definir o preço dos meus brinquedos?">Definir preços</button><button class="chip" data-q="Quais perguntas dos clientes você não soube responder?">Perguntas sem resposta</button><button class="chip" data-q="O que você sabe fazer?">Ajuda</button></div>
   <div id="aam" class="aam"></div><div class="af" style="padding:0"><input id="aaq" placeholder="Pergunte alguma coisa..." maxlength="400"><button class="btn sm" id="aas">Enviar</button></div></div></div>
 </div>
@@ -290,7 +291,7 @@ $("#bgfx").innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${(i*37)%9
 // animação ao rolar
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.2});
 document.querySelectorAll(".card").forEach(c=>io.observe(c));
-document.addEventListener("click",e=>{const t=e.target.dataset?.tab;if(!t)return;["tabP","tabC","tabF","tabA"].forEach(x=>document.getElementById(x).style.display=x===t?"block":"none");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t))});
+document.addEventListener("click",e=>{const t=e.target.dataset?.tab;if(!t)return;["tabP","tabC","tabF","tabG","tabA"].forEach(x=>document.getElementById(x).style.display=x===t?"block":"none");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t))});
 function confete(){const cs=["#ffd93d","#4ade80","#c084fc","#38bdf8","#fb7185"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="conf";d.style.cssText=`left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.8}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
 let db=null,user=null;
 (async()=>{try{user=await claude.use("user");db=await claude.use("db")}catch(e){}route();
@@ -445,7 +446,11 @@ function renderF(){
  const ks=Object.keys(m).sort().slice(-6),mx=Math.max(1,...ks.map(k=>Math.max(m[k].i,m[k].o)));
  $("#fbars").innerHTML=ks.length?ks.map(k=>`<div class="bm"><div class="bb"><i style="height:${m[k].i/mx*100}%;background:var(--g)" title="Entradas ${brl(m[k].i)}"></i><i style="height:${m[k].o/mx*100}%;background:var(--r)" title="Saídas e perdas ${brl(m[k].o)}"></i></div><small>${k.slice(5)}/${k.slice(0,4)}</small><small style="color:var(--g)">${brl(m[k].i)}</small><small style="color:var(--r)">${brl(m[k].o)}</small></div>`).join(""):'<p class="note" style="width:100%">Sem lançamentos ainda. Os gráficos aparecem quando você registrar entradas e saídas. Verde = entradas, vermelho = saídas e perdas.</p>';
  const col={Entrada:"var(--g)",Saída:"var(--y)",Perda:"var(--r)"};
- $("#flist").innerHTML=fin.length?fin.map(f=>`<div class="fi" style="--c:${col[f.tipo]||"var(--p)"}"><div><b>${esc(f.desc)}</b><small>${esc((f.data||"").split("-").reverse().join("/"))} · ${esc(f.tipo)}</small></div><b style="color:var(--c)">${f.tipo==="Entrada"?"+":"-"}${brl(+f.v||0)}</b><button class="btn sm fdl" data-fid="${esc(f.id)}" style="background:var(--r);color:#fff">Excluir</button></div>`).join(""):'<p class="note">Nenhum lançamento ainda.</p>';
+ $("#flist").innerHTML=fin.length?fin.map(f=>`<div class="fi" style="--c:${col[f.tipo]||"var(--p)"}"><div><b>${esc(f.desc)}</b><small>${esc((f.data||"").split("-").reverse().join("/"))} · ${esc(f.tipo)}</small></div><b style="color:var(--c)">${f.tipo==="Entrada"?"+":"-"}${brl(+f.v||0)}</b><button class="btn sm fdl" data-fid="${esc(f.id)}" style="background:var(--r);color:#fff">Excluir</button></div>`).join(""):'<p class="note">Nenhum lançamento ainda.</p>';renderProfit();
+}
+function renderProfit(){
+ if(!$("#profit"))return;const t=finTotals(),gastos=t.out+t.loss,lucro=t.in-gastos,margem=t.in>0?(lucro/t.in*100):0,cor=lucro>=0?"var(--g)":"var(--r)";
+ $("#profit").innerHTML=`<div class="stats">${[["Entradas",brl(t.in),"var(--g)"],["Gastos",brl(gastos),"var(--y)"],["Saídas",brl(t.out),"var(--y)"],["Perdas",brl(t.loss),"var(--r)"],["Lucro",brl(lucro),cor],["Margem",margem.toFixed(1)+"%",cor]].map(([l,v,c])=>`<div class="stat" style="--c:${c}"><b>${v}</b>${l}</div>`).join("")}</div>`;
 }
 $("#fadd").onclick=async()=>{const d=$("#fd").value.trim(),v=num($("#fv").value);if(!d||v<=0||!db){toast("Preencha a descrição e um valor maior que zero.");return}
  try{await db.collection("finance").doc("f"+Date.now()).set({tipo:$("#ft").value,desc:d,v,data:$("#fdt").value||new Date().toISOString().slice(0,10),t:Date.now()});$("#fd").value=$("#fv").value="";toast("Lançamento salvo ✅")}catch(x){toast("Não consegui salvar: "+(x.message||x.code||"erro"))}};
