@@ -294,8 +294,32 @@ document.querySelectorAll(".card").forEach(c=>io.observe(c));
 document.addEventListener("click",e=>{const t=e.target.dataset?.tab;if(!t)return;["tabP","tabC","tabF","tabG","tabA"].forEach(x=>document.getElementById(x).style.display=x===t?"block":"none");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t))});
 function confete(){const cs=["#ffd93d","#4ade80","#c084fc","#38bdf8","#fb7185"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="conf";d.style.cssText=`left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.8}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
 let db=null,user=null;
-(async()=>{try{user=await claude.use("user");db=await claude.use("db")}catch(e){}route();
- if(db)try{db.collection("catalog").onSnapshot(s=>{prods=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));showCat()},()=>{});db.collection("kb").onSnapshot(s=>{kb=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.q&&x.a)},()=>{})}catch(e){}})();
+// fallback local: admin, produtos e finanças funcionam sem claude.use (Vercel/arquivo estático)
+const memDb={};
+const LS={get(k,f){try{const v=localStorage.getItem("ct_"+k);return v?JSON.parse(v):(k in memDb?memDb[k]:f)}catch(e){return k in memDb?memDb[k]:f}},set(k,v){memDb[k]=v;try{localStorage.setItem("ct_"+k,JSON.stringify(v))}catch(e){}}};
+const subsL={};
+function localSnap(name){const data=LS.get("db_"+name,{});return{docs:Object.keys(data).map(id=>({id,data:()=>data[id]}))}}
+function localDb(){return{collection(name){
+  if(!subsL[name])subsL[name]=new Set();
+  const fire=()=>{const s=localSnap(name);subsL[name].forEach(cb=>{try{cb(s)}catch(e){}})};
+  return{
+    onSnapshot(cb,err){subsL[name].add(cb);try{cb(localSnap(name))}catch(e){};return()=>subsL[name].delete(cb)},
+    doc(id){return{
+      async set(v){const all=LS.get("db_"+name,{});all[id]=v;LS.set("db_"+name,all);fire()},
+      async update(v){const all=LS.get("db_"+name,{});all[id]={...(all[id]||{}),...v};LS.set("db_"+name,all);fire()},
+      async delete(){const all=LS.get("db_"+name,{});delete all[id];LS.set("db_"+name,all);fire()}
+    }}
+  }
+}}}
+const localUser={id:async()=>{let id=LS.get("uid","");if(!id){id="local"+Date.now().toString(36);LS.set("uid",id)}return id}};
+(async()=>{
+  try{user=await claude.use("user");db=await claude.use("db")}catch(e){}
+  if(!user)user=localUser;
+  if(!db)db=localDb();
+  await Promise.resolve();
+  route();
+  try{db.collection("catalog").onSnapshot(s=>{prods=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));showCat()},()=>{});db.collection("kb").onSnapshot(s=>{kb=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.q&&x.a)},()=>{})}catch(e){}
+})();
 let prods=[],filt="Todos";$("#chips").addEventListener("click",e=>{if(e.target.dataset.f){filt=e.target.dataset.f;showCat()}});
 function showCat(){
  $("#chips").innerHTML=["Todos","Brinquedo tradicional","Impressão 3D","Personalizado"].map(c=>`<button class="chip${c===filt?" on":""}" data-f="${c}">${c}</button>`).join("");
@@ -471,7 +495,7 @@ $("#csv").onclick=()=>{
   const k=["id","criado","nome","tel","email","cat","desc","qtd","prazo","end","pag","pago","status"];
   const t=[k.join(";")].concat(orders.map(o=>k.map(x=>'"'+String(o[x]??"").replace(/"/g,'""')+'"').join(";"))).join("\n");
   const url=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));
-  claude.use("downloads").then(d=>d?d.save({filename:"pedidos-crazytoys.csv",data:new Blob(["\ufeff"+t],{type:"text/csv"})}):0).catch(()=>{});
+  const a=document.createElement("a");a.href=url;a.download="pedidos-crazytoys.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 </script>
 </body>
