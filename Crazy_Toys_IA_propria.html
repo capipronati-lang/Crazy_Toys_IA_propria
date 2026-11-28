@@ -133,7 +133,11 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
 #aim{flex:1;overflow:auto;padding:14px;display:grid;gap:10px;align-content:start}
 .m{padding:10px 14px;border-radius:16px;max-width:88%;font-size:.9rem;line-height:1.5;white-space:pre-wrap}.m.b{background:#ffffff14;justify-self:start}.m.u{background:linear-gradient(90deg,var(--p),var(--b));justify-self:end}
 .af{display:flex;gap:8px;padding:10px;border-top:1px solid #ffffff22}.af input{flex:1;padding:9px 12px}
-body.isadmin #aib,body.isadmin #aip{display:none!important}
+#aib{z-index:36}#aip{z-index:37}
+.cfgrow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end}
+.nlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nlist span{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:#ffffff18;border:1px solid #ffffff33}
+.nlist button{border:0;background:var(--r);color:#fff;border-radius:99px;padding:2px 8px;cursor:pointer;font:700 .9rem Poppins;line-height:1.2}
 .bars{display:flex;gap:16px;align-items:flex-end;overflow-x:auto;padding:16px;border-radius:18px;background:var(--card);border:1px solid #ffffff22}
 .bm{display:grid;gap:4px;text-align:center;min-width:84px}.bm small{font-size:.72rem;color:var(--mut)}
 .bb{display:flex;gap:6px;align-items:flex-end;height:130px;justify-content:center}.bb i{display:block;width:22px;border-radius:6px 6px 0 0;min-height:3px}
@@ -249,7 +253,7 @@ body.isadmin #aib,body.isadmin #aip{display:none!important}
   <div class="brand"><span class="lg" role="img" aria-label="Logo Crazy Toys"></span><div><div class="logo" style="font-size:1.5rem;line-height:1.1">Crazy Toys</div><small style="color:var(--mut)">Painel do administrador</small></div></div>
   <a href="#" id="voltar" class="btn sm" style="background:#ffffff18;color:var(--tx);box-shadow:none">Ver site</a>
  </div>
- <div class="row tabs"><button class="chip on" data-tab="tabP">Pedidos</button><button class="chip" data-tab="tabC">Produtos</button><button class="chip" data-tab="tabF">Financeiro</button><button class="chip" data-tab="tabG">Gastos e lucro</button><button class="chip" data-tab="tabA">Assistente</button></div>
+ <div class="row tabs"><button class="chip on" data-tab="tabP">Pedidos</button><button class="chip" data-tab="tabC">Produtos</button><button class="chip" data-tab="tabF">Financeiro</button><button class="chip" data-tab="tabG">Gastos e lucro</button><button class="chip" data-tab="tabA">Assistente</button><button class="chip" data-tab="tabH">Chat de ajuda</button><button class="chip" data-tab="tabS">Acesso</button></div>
  <div id="tabP">
   <div class="stats" id="stats"></div>
   <div class="tool"><input id="q" placeholder="Buscar por nome, número do pedido ou ideia..."><button class="btn sm" id="csv">Exportar CSV</button></div>
@@ -273,15 +277,30 @@ body.isadmin #aib,body.isadmin #aip{display:none!important}
 <div id="tabA" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Assistente do negócio</h3><p class="sub">Pergunte sobre vendas, preços, divulgação e finanças. Ele usa os seus pedidos, produtos e lançamentos para dar dicas.</p>
   <div class="row" id="sg" style="margin-bottom:12px"><button class="chip" data-q="Dê dicas para eu vender mais">Dicas para vender mais</button><button class="chip" data-q="Faça um resumo do meu negócio hoje">Resumo do negócio</button><button class="chip" data-q="Como posso reduzir minhas perdas?">Reduzir perdas</button><button class="chip" data-q="Dê ideias de posts para o Instagram da Crazy Toys">Ideias para o Instagram</button><button class="chip" data-q="Como posso definir o preço dos meus brinquedos?">Definir preços</button><button class="chip" data-q="Quais perguntas dos clientes você não soube responder?">Perguntas sem resposta</button><button class="chip" data-q="O que você sabe fazer?">Ajuda</button></div>
   <div id="aam" class="aam"></div><div class="af" style="padding:0"><input id="aaq" placeholder="Pergunte alguma coisa..." maxlength="400"><button class="btn sm" id="aas">Enviar</button></div></div></div>
+ <div id="tabH" style="display:none">
+  <div class="panel"><h3 class="sec" style="margin:0">Chat de ajuda no site</h3><p class="sub">Ative a telinha do assistente, mude a mensagem inicial e teste sem sair do painel.</p>
+   <div class="cfgrow"><label style="display:flex;align-items:center;gap:8px"><input id="chatOn" type="checkbox" checked style="width:auto"> Chat visível para os clientes</label><button class="btn sm" id="chatSave">Salvar chat</button><button class="btn sm" id="chatTest" style="background:#ffffff18;color:var(--tx);box-shadow:none">Testar no site</button></div>
+   <p class="sub" style="margin-top:14px">Mensagem inicial</p><input id="chatGreeting" maxlength="300" placeholder="Olá! Sou o assistente da Crazy Toys...">
+  </div>
+ </div>
+ <div id="tabS" style="display:none">
+  <div class="panel"><h3 class="sec" style="margin:0">Nomes e palavra-chave do admin</h3><p class="sub">Adicione quantos nomes quiser. A palavra-chave vale para todos os nomes da lista. As mudanças ficam salvas neste navegador.</p>
+   <div class="cfgrow"><input id="admNewName" placeholder="Nome para adicionar" autocomplete="off"><button class="btn sm" id="admAddName">Adicionar nome</button></div>
+   <div class="nlist" id="admNames"></div>
+   <div class="cfgrow" style="margin-top:16px"><input id="admNewKey" type="password" placeholder="Nova palavra-chave" autocomplete="off"><button class="btn sm" id="admSaveKey">Salvar palavra-chave</button></div>
+   <p class="sub" id="admKeyHint" style="margin-top:12px"></p>
+  </div>
+ </div>
 </div>
 
 <script>
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(window._t);window._t=setTimeout(()=>t.style.display="none",4000)}
 function sure(b,fn){if(b.dataset.arm){fn();return}b.dataset.arm=1;b.dataset.old=b.textContent;b.textContent="⚠️ Toque de novo para confirmar";setTimeout(()=>{b.dataset.arm="";if(b.isConnected)b.textContent=b.dataset.old},3500)}
 const WA="5548992080530",ST=[["Novo","var(--b)"],["Em análise","var(--p)"],["Em produção","var(--y)"],["Pronto","var(--g)"],["Retirado","var(--r)"]];
-// ===== Admin: nome + palavra-chave =====
-const ADMIN_NAME="caion";                 // ajuste: seu nome
-const ADMIN_KEYWORD="troque-esta-palavra-chave"; // ajuste: sua palavra-chave
+// ===== Admin: nomes + palavra-chave =====
+const ADMIN_DEFAULT_NAMES=["caion"];
+const ADMIN_DEFAULT_KEYWORD="troque-esta-palavra-chave";
+const CHAT_DEFAULT_GREETING="Olá! Sou o assistente da Crazy Toys. Pode perguntar sobre produtos, pedidos, pagamento e retirada.";
 const normAdm=t=>(t||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -291,13 +310,34 @@ $("#bgfx").innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${(i*37)%9
 // animação ao rolar
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.2});
 document.querySelectorAll(".card").forEach(c=>io.observe(c));
-document.addEventListener("click",e=>{const t=e.target.dataset?.tab;if(!t)return;["tabP","tabC","tabF","tabG","tabA"].forEach(x=>document.getElementById(x).style.display=x===t?"block":"none");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t))});
+document.addEventListener("click",e=>{const t=e.target.dataset?.tab;if(!t)return;["tabP","tabC","tabF","tabG","tabA","tabH","tabS"].forEach(x=>document.getElementById(x).style.display=x===t?"block":"none");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t))});
 function confete(){const cs=["#ffd93d","#4ade80","#c084fc","#38bdf8","#fb7185"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="conf";d.style.cssText=`left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.8}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
 let db=null,user=null;
 // fallback local: admin, produtos e finanças funcionam sem claude.use (Vercel/arquivo estático)
 const memDb={};
 const LS={get(k,f){try{const v=localStorage.getItem("ct_"+k);return v?JSON.parse(v):(k in memDb?memDb[k]:f)}catch(e){return k in memDb?memDb[k]:f}},set(k,v){memDb[k]=v;try{localStorage.setItem("ct_"+k,JSON.stringify(v))}catch(e){}}};
 const subsL={};
+function admCfg(){
+ const c=LS.get("admin_access",null);
+ if(c&&Array.isArray(c.names)&&c.names.length&&typeof c.keyword==="string"&&c.keyword)return c;
+ const d={names:ADMIN_DEFAULT_NAMES.slice(),keyword:ADMIN_DEFAULT_KEYWORD};
+ LS.set("admin_access",d);return d;
+}
+function saveAdmCfg(c){LS.set("admin_access",c);renderAdmCfg()}
+function chatCfg(){
+ const c=LS.get("chat_config",null);
+ if(c&&typeof c.on==="boolean"&&typeof c.greeting==="string"&&c.greeting)return c;
+ const d={on:true,greeting:CHAT_DEFAULT_GREETING};
+ LS.set("chat_config",d);return d;
+}
+function saveChatCfg(c){LS.set("chat_config",c);applyChatCfg();renderChatCfg()}
+function renderAdmCfg(){
+ const c=admCfg();
+ $("#admNames").innerHTML=c.names.map((n,i)=>`<span>${esc(n)} <button type="button" data-rm="${i}" title="Remover nome">×</button></span>`).join("")||'<span class="note">Nenhum nome cadastrado.</span>';
+ $("#admKeyHint").textContent="Nomes ativos: "+c.names.length+" · palavra-chave salva neste navegador.";
+}
+function renderChatCfg(){const c=chatCfg();$("#chatOn").checked=!!c.on;$("#chatGreeting").value=c.greeting||CHAT_DEFAULT_GREETING}
+function applyChatCfg(){const c=chatCfg();$("#aib").style.display=c.on?"flex":"none";if(!c.on)$("#aip").classList.remove("on")}
 function localSnap(name){const data=LS.get("db_"+name,{});return{docs:Object.keys(data).map(id=>({id,data:()=>data[id]}))}}
 function localDb(){return{collection(name){
   if(!subsL[name])subsL[name]=new Set();
@@ -316,6 +356,7 @@ const localUser={id:async()=>{let id=LS.get("uid","");if(!id){id="local"+Date.no
   try{user=await claude.use("user");db=await claude.use("db")}catch(e){}
   if(!user)user=localUser;
   if(!db)db=localDb();
+  renderAdmCfg();renderChatCfg();applyChatCfg();
   await Promise.resolve();
   route();
   try{db.collection("catalog").onSnapshot(s=>{prods=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));showCat()},()=>{});db.collection("kb").onSnapshot(s=>{kb=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.q&&x.a)},()=>{})}catch(e){}
@@ -417,14 +458,43 @@ async function adminIA(q){
 
 $("#aib").style.display="flex";let hist=[],busy=false;
 function addMsg(role,t){const d=document.createElement("div");d.className="m "+role;d.textContent=t;$("#aim").appendChild(d);$("#aim").scrollTop=1e9;return d}
-$("#aib").onclick=()=>{$("#aip").classList.toggle("on");if(!$("#aim").children.length)addMsg("b","Olá! Sou o assistente da Crazy Toys. Pode perguntar sobre produtos, pedidos, pagamento e retirada.")};
+$("#aib").onclick=()=>{$("#aip").classList.toggle("on");if(!$("#aim").children.length)addMsg("b",chatCfg().greeting)};
 $("#aix").onclick=e=>{e.preventDefault();$("#aip").classList.remove("on")};
-async function ask(){const q=$("#aiq").value.trim();if(!q||busy)return;busy=true;addMsg("u",q);$("#aiq").value="";const w=addMsg("b","Digitando...");w.style.whiteSpace="pre-wrap";await sleep(350);let t;try{t=crazyIA(q)}catch(e){t="Não consegui responder agora. Fale com a gente pelo WhatsApp "+WAL+"."}w.textContent=t;busy=false}
+async function ask(){const q=$("#aiq").value.trim();if(!q||busy)return;$("#aiq").value="";
+ if(/^#?(admin|painel)$/i.test(q)){addMsg("u",q);addMsg("b","Abrindo o painel. Digite seu nome e a palavra-chave.");$("#aip").classList.remove("on");location.hash="#admin";route();return}
+ busy=true;addMsg("u",q);const w=addMsg("b","Digitando...");w.style.whiteSpace="pre-wrap";await sleep(350);let t;try{t=crazyIA(q)}catch(e){t="Não consegui responder agora. Fale com a gente pelo WhatsApp "+WAL+"."}w.textContent=t;busy=false}
 $("#ais").onclick=ask;$("#aiq").addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function tryPw(){const ok=normAdm($("#pwname").value)===normAdm(ADMIN_NAME)&&normAdm($("#pw").value)===normAdm(ADMIN_KEYWORD);if(ok){unlocked=true;$("#pwname").value="";$("#pw").value="";$("#pwerr").style.display="none";$("#lock").classList.remove("on");route()}else{$("#pwerr").style.display="block";$("#pwname").select()}}
+async function tryPw(){const c=admCfg(),n=normAdm($("#pwname").value),k=normAdm($("#pw").value),ok=c.names.some(x=>normAdm(x)===n)&&k===normAdm(c.keyword);if(ok){unlocked=true;$("#pwname").value="";$("#pw").value="";$("#pwerr").style.display="none";$("#lock").classList.remove("on");renderAdmCfg();renderChatCfg();route()}else{$("#pwerr").style.display="block";$("#pwname").select()}}
 $("#pwgo").onclick=tryPw;$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")tryPw()});$("#pwname").addEventListener("keydown",e=>{if(e.key==="Enter")tryPw()});
 $("#pwx").onclick=e=>{e.preventDefault();$("#lock").classList.remove("on");location.hash=""};
+$("#admAddName").onclick=()=>{
+ const n=$("#admNewName").value.trim();
+ if(!n){toast("Digite um nome para adicionar.");return}
+ const c=admCfg();
+ if(c.names.some(x=>normAdm(x)===normAdm(n))){toast("Esse nome já está na lista.");return}
+ c.names.push(n);saveAdmCfg(c);$("#admNewName").value="";toast("Nome adicionado ✅");
+};
+$("#admNames").addEventListener("click",e=>{
+ const i=e.target.dataset?.rm;if(i==null)return;
+ const c=admCfg();if(c.names.length<=1){toast("Deixe pelo menos um nome na lista.");return}
+ c.names.splice(+i,1);saveAdmCfg(c);toast("Nome removido ✅");
+});
+$("#admSaveKey").onclick=()=>{
+ const k=$("#admNewKey").value.trim();
+ if(!k){toast("Digite a nova palavra-chave.");return}
+ const c=admCfg();c.keyword=k;saveAdmCfg(c);$("#admNewKey").value="";toast("Palavra-chave salva ✅");
+};
+$("#chatSave").onclick=()=>{
+ const g=$("#chatGreeting").value.trim();
+ saveChatCfg({on:$("#chatOn").checked,greeting:g||CHAT_DEFAULT_GREETING});
+ toast("Chat de ajuda salvo ✅");
+};
+$("#chatTest").onclick=()=>{
+ if(!chatCfg().on){toast("Ative o chat primeiro.");return}
+ location.hash="";
+ setTimeout(()=>{applyChatCfg();$("#aip").classList.add("on");if(!$("#aim").children.length)addMsg("b",chatCfg().greeting)},0);
+};
 async function route(){
   const isA=location.hash==="#admin";
   if(!isA){document.body.classList.remove("isadmin");unlocked=false;$("#lock").classList.remove("on");return}
