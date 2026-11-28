@@ -236,7 +236,7 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
 <div id="aip"><div class="ah"><span>Assistente Crazy Toys</span><a href="#" id="aix" style="color:#fff;text-decoration:none">✕</a></div><div id="aim"></div><div class="af"><input id="aiq" placeholder="Digite sua pergunta..." maxlength="300"><button class="btn sm" id="ais">Enviar</button></div></div>
 </div>
 
-<div class="modal" id="lock"><div class="box"><h3>Área do administrador</h3><p>Digite seu nome e a palavra-chave para entrar.</p><input id="pwname" type="text" autocomplete="off" placeholder="Seu nome" style="text-align:center;margin:8px 0"><input id="pw" type="password" autocomplete="off" placeholder="Palavra-chave" style="text-align:center;margin:8px 0"><p id="pwerr" style="color:var(--r);display:none;margin:0 0 8px">Nome ou palavra-chave incorretos. Tente de novo.</p><button class="btn" id="pwgo">Entrar</button><p><a href="#" id="pwx" style="color:var(--mut)">Voltar ao site</a></p></div></div>
+<div class="modal" id="lock"><div class="box"><h3>Login administrador</h3><p>Login: <b>adm</b> · senha: <b>1234</b></p><input id="pwname" type="text" autocomplete="off" placeholder="adm" style="text-align:center;margin:8px 0"><input id="pw" type="password" autocomplete="off" placeholder="1234" style="text-align:center;margin:8px 0"><p id="pwerr" style="color:var(--r);display:none;margin:0 0 8px">Nome ou palavra-chave incorretos. Tente de novo.</p><button class="btn" id="pwgo">Entrar</button><p><a href="#" id="pwx" style="color:var(--mut)">Voltar ao site</a></p></div></div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="ok"><div class="box">
   <h3>Pedido enviado!</h3>
@@ -298,8 +298,8 @@ function toast(m){const t=document.getElementById("toast");t.textContent=m;t.sty
 function sure(b,fn){if(b.dataset.arm){fn();return}b.dataset.arm=1;b.dataset.old=b.textContent;b.textContent="⚠️ Toque de novo para confirmar";setTimeout(()=>{b.dataset.arm="";if(b.isConnected)b.textContent=b.dataset.old},3500)}
 const WA="5548992080530",ST=[["Novo","var(--b)"],["Em análise","var(--p)"],["Em produção","var(--y)"],["Pronto","var(--g)"],["Retirado","var(--r)"]];
 // ===== Admin: nomes + palavra-chave =====
-const ADMIN_DEFAULT_NAMES=["caion"];
-const ADMIN_DEFAULT_KEYWORD="troque-esta-palavra-chave";
+const ADMIN_DEFAULT_NAMES=["adm"];
+const ADMIN_DEFAULT_KEYWORD="1234";
 const CHAT_DEFAULT_GREETING="Olá! Sou o assistente da Crazy Toys. Pode perguntar sobre produtos, pedidos, pagamento e retirada.";
 const normAdm=t=>(t||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
 const $=s=>document.querySelector(s);
@@ -318,12 +318,12 @@ const memDb={};
 const LS={get(k,f){try{const v=localStorage.getItem("ct_"+k);return v?JSON.parse(v):(k in memDb?memDb[k]:f)}catch(e){return k in memDb?memDb[k]:f}},set(k,v){memDb[k]=v;try{localStorage.setItem("ct_"+k,JSON.stringify(v))}catch(e){}}};
 const subsL={};
 function admCfg(){
- const c=LS.get("admin_access",null);
+ const c=LS.get("admin_access_v2",null);
  if(c&&Array.isArray(c.names)&&c.names.length&&typeof c.keyword==="string"&&c.keyword)return c;
  const d={names:ADMIN_DEFAULT_NAMES.slice(),keyword:ADMIN_DEFAULT_KEYWORD};
- LS.set("admin_access",d);return d;
+ LS.set("admin_access_v2",d);return d;
 }
-function saveAdmCfg(c){LS.set("admin_access",c);renderAdmCfg()}
+function saveAdmCfg(c){LS.set("admin_access_v2",c);renderAdmCfg()}
 function chatCfg(){
  const c=LS.get("chat_config",null);
  if(c&&typeof c.on==="boolean"&&typeof c.greeting==="string"&&c.greeting)return c;
@@ -334,7 +334,7 @@ function saveChatCfg(c){LS.set("chat_config",c);applyChatCfg();renderChatCfg()}
 function renderAdmCfg(){
  const c=admCfg();
  $("#admNames").innerHTML=c.names.map((n,i)=>`<span>${esc(n)} <button type="button" data-rm="${i}" title="Remover nome">×</button></span>`).join("")||'<span class="note">Nenhum nome cadastrado.</span>';
- $("#admKeyHint").textContent="Nomes ativos: "+c.names.length+" · palavra-chave salva neste navegador.";
+ $("#admKeyHint").textContent="Login: "+c.names.join(", ")+" · senha: "+c.keyword+" · salvo neste navegador.";
 }
 function renderChatCfg(){const c=chatCfg();$("#chatOn").checked=!!c.on;$("#chatGreeting").value=c.greeting||CHAT_DEFAULT_GREETING}
 function applyChatCfg(){const c=chatCfg();$("#aib").style.display=c.on?"flex":"none";if(!c.on)$("#aip").classList.remove("on")}
