@@ -357,6 +357,9 @@ const localUser={id:async()=>{let id=LS.get("uid","");if(!id){id="local"+Date.no
   if(!user)user=localUser;
   if(!db)db=localDb();
   renderAdmCfg();renderChatCfg();applyChatCfg();
+  $("#aip").classList.remove("on");
+  $("#lock").classList.remove("on");
+  if(location.hash==="#admin")location.hash="";
   await Promise.resolve();
   route();
   try{db.collection("catalog").onSnapshot(s=>{prods=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));showCat()},()=>{});db.collection("kb").onSnapshot(s=>{kb=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.q&&x.a)},()=>{})}catch(e){}
