@@ -143,6 +143,16 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
 .bb{display:flex;gap:6px;align-items:flex-end;height:130px;justify-content:center}.bb i{display:block;width:22px;border-radius:6px 6px 0 0;min-height:3px}
 .flist{display:grid;gap:10px}.fi{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;background:var(--card);border:1px solid #ffffff22;border-left:5px solid var(--c);border-radius:14px;padding:12px 16px}.fi small{display:block;color:var(--mut)}
 .aam{height:340px;overflow:auto;display:grid;gap:10px;align-content:start;padding:12px;border-radius:14px;background:#0004;margin-bottom:10px}
+.gateTabs{display:flex;gap:8px;margin-bottom:14px}.gateTabs .chip{flex:1}
+.gateBox{max-width:480px;text-align:left}.gateBox h3,.gateBox p{text-align:center}.gateBox label{display:grid;gap:5px;font-size:.85rem;color:var(--mut);margin-bottom:10px}
+.gateBox .btn{width:100%;margin-top:6px}.gateBox .link{display:block;text-align:center;margin-top:12px;color:var(--mut);font-size:.85rem}
+.cartBtn{position:relative}.cartBtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:99px;background:var(--r);color:#fff;font-size:.75rem}
+#cartPanel{position:fixed;inset:0;z-index:60;background:#000b;display:none;align-items:stretch;justify-content:flex-end}
+#cartPanel.on{display:flex}.cartDrawer{width:min(430px,100%);height:100%;overflow:auto;background:linear-gradient(160deg,#17104a,#2a1163);border-left:2px solid var(--y);padding:20px;display:flex;flex-direction:column;gap:14px}
+.cartHead{display:flex;justify-content:space-between;align-items:center}.cartHead h3{margin:0;font-family:Fredoka}.cartItem{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;background:#ffffff12;border-radius:14px;padding:10px}.cartItem img{width:54px;height:54px;object-fit:cover;border-radius:10px}.cartItem .em{font-size:2rem;text-align:center}.cartItem b{display:block;font-size:.9rem}.cartItem small{color:var(--mut)}.cartItem .ctl{display:flex;gap:4px;align-items:center}.cartItem .ctl button{width:28px;height:28px;border:0;border-radius:8px;background:#ffffff22;color:var(--tx);cursor:pointer;font-weight:700}.cartTotal{border-top:1px solid #ffffff33;padding-top:12px;display:grid;gap:6px}.cartTotal div{display:flex;justify-content:space-between}.cartTotal .big{font:700 1.3rem Fredoka;color:var(--g)}
+.couponCard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px dashed var(--y);border-radius:14px;padding:12px 16px}.couponCard b{color:var(--y);letter-spacing:1px}.couponCard small{display:block;color:var(--mut)}
+.sync{font-size:.8rem;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sync i{width:9px;height:9px;border-radius:99px;background:var(--g);display:inline-block}.sync.off i{background:var(--r)}
+.pdesc{color:var(--mut);font-size:.85rem;line-height:1.4}.pdestaque{position:absolute;top:8px;right:8px;background:var(--y);color:#1a1033;padding:3px 9px;border-radius:99px;font-size:.7rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -151,7 +161,7 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
 <div id="site">
 <header>
   <a class="brand" href="#top" aria-label="Crazy Toys"><span class="lg" role="img" aria-label="Logo Crazy Toys"></span><span class="logo">Crazy Toys</span></a>
-  <nav><a href="#catalogo">Produtos</a><a href="#como">Como Funciona</a><a href="#pedido">Contato</a><a class="btn sm" href="#pedido">Fazer Pedido</a></nav>
+  <nav><a href="#catalogo">Produtos</a><a href="#como">Como Funciona</a><a href="#pedido">Contato</a><a class="btn sm" href="#pedido">Fazer Pedido</a><button class="btn sm cartBtn" id="cartOpen" type="button" style="animation:none">🛒 Carrinho <b id="cartCount">0</b></button></nav>
 </header>
 <main id="top">
 <section class="hero">
@@ -206,6 +216,9 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
 <section id="pedido">
   <h2>Faça seu pedido</h2>
   <p class="note" style="text-align:center"><b>Somente retirada.</b> Nossa central fica em <b>Tubarão (SC)</b>. Não fazemos entrega. Combinamos o dia e o horário da retirada pelo WhatsApp.</p>
+  <div id="couponList" style="display:grid;gap:10px;max-width:560px;margin:0 auto 22px"></div>
+  <div class="cfgrow" style="max-width:560px;margin:0 auto 22px"><input id="couponInput" placeholder="Tem cupom? Cole o código aqui" autocomplete="off"><button class="btn sm" id="couponGo" type="button">Aplicar cupom</button></div>
+  <p id="couponMsg" style="text-align:center;margin:-12px 0 18px;display:none"></p>
   <form id="f">
     <label>Nome<input name="nome" required></label>
     <label>WhatsApp<input name="tel" type="tel" required placeholder="(48) 99999-9999"></label>
@@ -216,6 +229,7 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
     <label>Prazo desejado<input name="prazo" type="date"></label>
     <label>Sua cidade (opcional)<input name="end"></label>
     <label>Pagamento<select name="pag"><option>Pix</option><option>Combinar pelo WhatsApp</option></select></label>
+    <label class="full">Cupom aplicado (opcional)<input name="cupom" id="fcupom" placeholder="Deixe em branco se não tiver cupom" autocomplete="off"></label>
     <button class="btn full" type="submit">Enviar pedido</button>
   </form>
   <p style="text-align:center;color:var(--mut);margin:22px 0 10px">Prefere falar direto com a gente?</p>
@@ -236,6 +250,31 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
 <div id="aip"><div class="ah"><span>Assistente Crazy Toys</span><a href="#" id="aix" style="color:#fff;text-decoration:none">✕</a></div><div id="aim"></div><div class="af"><input id="aiq" placeholder="Digite sua pergunta..." maxlength="300"><button class="btn sm" id="ais">Enviar</button></div></div>
 </div>
 
+<div class="modal" id="gate"><div class="box gateBox">
+  <h3>Bem-vindo à Crazy Toys</h3>
+  <p style="margin-bottom:14px">Crie a sua conta para acompanhar pedidos e usar cupons, ou entre com a conta que você já tem.</p>
+  <div class="gateTabs"><button class="chip on" data-gate="login" type="button">Entrar</button><button class="chip" data-gate="signup" type="button">Criar conta</button></div>
+  <form id="gateLogin">
+    <label>E-mail<input type="email" id="gMailL" required placeholder="voce@email.com"></label>
+    <label>Senha<input type="password" id="gPassL" required autocomplete="current-password"></label>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <form id="gateSignup" style="display:none">
+    <label>Nome<input type="text" id="gName" required placeholder="Seu nome"></label>
+    <label>E-mail<input type="email" id="gMail" required placeholder="voce@email.com"></label>
+    <label>WhatsApp<input type="tel" id="gTel" placeholder="(48) 99999-9999"></label>
+    <label>Senha<input type="password" id="gPass" required minlength="4" autocomplete="new-password"></label>
+    <button class="btn" type="submit">Criar conta</button>
+  </form>
+  <a href="#" class="link" id="gateSkip">Continuar sem conta</a>
+</div></div>
+<div id="cartPanel"><div class="cartDrawer">
+  <div class="cartHead"><h3>Meu carrinho</h3><a href="#" id="cartClose" style="color:#fff;text-decoration:none">✕</a></div>
+  <div id="cartItems" style="display:grid;gap:10px"></div>
+  <div class="cartTotal" id="cartTotals"></div>
+  <button class="btn" id="cartBuy" type="button">Fechar pedido com o carrinho</button>
+  <a href="#" id="cartKeep" style="text-align:center;color:var(--mut);font-size:.85rem">Continuar comprando</a>
+</div></div>
 <div class="modal" id="lock"><div class="box"><h3>Login administrador</h3><p>Login: <b>adm</b> · senha: <b>1234</b></p><input id="pwname" type="text" autocomplete="off" placeholder="adm" style="text-align:center;margin:8px 0"><input id="pw" type="password" autocomplete="off" placeholder="1234" style="text-align:center;margin:8px 0"><p id="pwerr" style="color:var(--r);display:none;margin:0 0 8px">Nome ou palavra-chave incorretos. Tente de novo.</p><button class="btn" id="pwgo">Entrar</button><p><a href="#" id="pwx" style="color:var(--mut)">Voltar ao site</a></p></div></div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="ok"><div class="box">
@@ -253,7 +292,7 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
   <div class="brand"><span class="lg" role="img" aria-label="Logo Crazy Toys"></span><div><div class="logo" style="font-size:1.5rem;line-height:1.1">Crazy Toys</div><small style="color:var(--mut)">Painel do administrador</small></div></div>
   <a href="#" id="voltar" class="btn sm" style="background:#ffffff18;color:var(--tx);box-shadow:none">Ver site</a>
  </div>
- <div class="row tabs"><button class="chip on" data-tab="tabP">Pedidos</button><button class="chip" data-tab="tabC">Produtos</button><button class="chip" data-tab="tabF">Financeiro</button><button class="chip" data-tab="tabG">Gastos e lucro</button><button class="chip" data-tab="tabA">Assistente</button><button class="chip" data-tab="tabH">Chat de ajuda</button><button class="chip" data-tab="tabS">Acesso</button></div>
+ <div class="row tabs"><button class="chip on" data-tab="tabP">Pedidos</button><button class="chip" data-tab="tabC">Produtos</button><button class="chip" data-tab="tabF">Financeiro</button><button class="chip" data-tab="tabG">Gastos e lucro</button><button class="chip" data-tab="tabA">Assistente</button><button class="chip" data-tab="tabH">Chat de ajuda</button><button class="chip" data-tab="tabK">Cupons</button><button class="chip" data-tab="tabS">Acesso</button></div>
  <div id="tabP">
   <div class="stats" id="stats"></div>
   <div class="tool"><input id="q" placeholder="Buscar por nome, número do pedido ou ideia..."><button class="btn sm" id="csv">Exportar CSV</button></div>
@@ -276,11 +315,21 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
  <div id="tabG" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Gastos e lucro da empresa</h3><p class="sub">Entradas − saídas − perdas = lucro. Pedidos marcados como pagos entram nas entradas. Lançamentos ficam no Financeiro.</p><div id="profit"></div></div></div>
 <div id="tabA" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Assistente do negócio</h3><p class="sub">Pergunte sobre vendas, preços, divulgação e finanças. Ele usa os seus pedidos, produtos e lançamentos para dar dicas.</p>
   <div class="row" id="sg" style="margin-bottom:12px"><button class="chip" data-q="Dê dicas para eu vender mais">Dicas para vender mais</button><button class="chip" data-q="Faça um resumo do meu negócio hoje">Resumo do negócio</button><button class="chip" data-q="Como posso reduzir minhas perdas?">Reduzir perdas</button><button class="chip" data-q="Dê ideias de posts para o Instagram da Crazy Toys">Ideias para o Instagram</button><button class="chip" data-q="Como posso definir o preço dos meus brinquedos?">Definir preços</button><button class="chip" data-q="Quais perguntas dos clientes você não soube responder?">Perguntas sem resposta</button><button class="chip" data-q="O que você sabe fazer?">Ajuda</button></div>
-  <div id="aam" class="aam"></div><div class="af" style="padding:0"><input id="aaq" placeholder="Pergunte alguma coisa..." maxlength="400"><button class="btn sm" id="aas">Enviar</button></div></div></div>
+  <div id="aam" class="aam"></div><div class="af" style="padding:0"><input id="aaq" placeholder="Pergunte alguma coisa..." maxlength="400"><button class="btn sm" id="aas">Enviar</button></div>
+  <div class="panel" style="margin-top:18px"><h3 class="sec" style="margin:0">Fontes de pesquisa do assistente</h3><p class="sub">Coloque aqui o que o assistente precisa saber para responder os clientes: preços, prazos, endereço, formas de pagamento, regras de entrega, promoções. Ele consulta essas fontes antes de responder.</p>
+   <div class="pf"><input id="srcT" placeholder="Título (ex: Prazo de produção)"><label class="ph" style="display:grid;gap:5px">Conteúdo<textarea id="srcX" rows="3" placeholder="Texto completo que o assistente pode repassar ao cliente..."></textarea></label><input id="srcL" placeholder="Link de apoio (opcional)"><button class="btn" id="srcAdd">Adicionar fonte</button></div>
+   <div id="srcList" class="flist" style="margin-top:16px"></div>
+  </div></div></div>
  <div id="tabH" style="display:none">
   <div class="panel"><h3 class="sec" style="margin:0">Chat de ajuda no site</h3><p class="sub">Ative a telinha do assistente, mude a mensagem inicial e teste sem sair do painel.</p>
    <div class="cfgrow"><label style="display:flex;align-items:center;gap:8px"><input id="chatOn" type="checkbox" checked style="width:auto"> Chat visível para os clientes</label><button class="btn sm" id="chatSave">Salvar chat</button><button class="btn sm" id="chatTest" style="background:#ffffff18;color:var(--tx);box-shadow:none">Testar no site</button></div>
    <p class="sub" style="margin-top:14px">Mensagem inicial</p><input id="chatGreeting" maxlength="300" placeholder="Olá! Sou o assistente da Crazy Toys...">
+  </div>
+ </div>
+ <div id="tabK" style="display:none">
+  <div class="panel"><h3 class="sec" style="margin:0">Cupons de desconto</h3><p class="sub">Crie o código e a porcentagem de desconto. Todo cliente vê os cupons ativos no site e pode aplicar no pedido.</p>
+   <div class="pf"><input id="cpCode" placeholder="Código (ex: VERAO10)" style="text-transform:uppercase"><input id="cpPct" placeholder="Porcentagem (%)" inputmode="decimal"><button class="btn" id="cpAdd">Criar cupom</button></div>
+   <div id="cpList" class="flist" style="margin-top:16px"></div>
   </div>
  </div>
  <div id="tabS" style="display:none">
@@ -316,7 +365,41 @@ let db=null,user=null;
 // fallback local: admin, produtos e finanças funcionam sem claude.use (Vercel/arquivo estático)
 const memDb={};
 const LS={get(k,f){try{const v=localStorage.getItem("ct_"+k);return v?JSON.parse(v):(k in memDb?memDb[k]:f)}catch(e){return k in memDb?memDb[k]:f}},set(k,v){memDb[k]=v;try{localStorage.setItem("ct_"+k,JSON.stringify(v))}catch(e){}}};
+// ===== Sincronização nuvem (npoint.io: catálogo, pedidos, cupons e contas em todos os navegadores) =====
+const CLOUD_ID="5a52e9ea7a49ccb84f0e",CLOUD_URL="https://api.npoint.io/"+CLOUD_ID;
+let cloudBusy=false,cloudTimer=null,cloudRev=+LS.get("cloud_rev",0);
+async function cloudGet(){try{const r=await fetch(CLOUD_URL,{cache:"no-store"});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+function cloudState(){return{v:1,rev:Date.now(),catalog:LS.get("db_catalog",{}),orders:LS.get("db_orders",{}),coupons:LS.get("db_coupons",{}),accounts:LS.get("db_accounts",{}),sources:LS.get("db_sources",{})}}
+function fireColl(name){try{(fireL[name]||[]).forEach(cb=>cb(localSnap(name)))}catch(e){}}
+function cloudApply(remote){
+ if(!remote||remote.v!==1)return false;
+ const localRev=+LS.get("cloud_rev",0);
+ if(!(remote.rev>localRev))return false;
+ let changed=false,extra=false;
+ for(const k of["catalog","orders","coupons","accounts","sources"]){
+  const loc=LS.get("db_"+k,{}),rem=remote[k]||{};
+  const merged={...loc};
+  for(const id in rem)merged[id]=rem[id];
+  for(const id in loc)if(!(id in rem))extra=true;
+  if(JSON.stringify(merged)!==JSON.stringify(loc)){LS.set("db_"+k,merged);fireColl(k);changed=true}
+ }
+ if(changed){cloudRev=remote.rev;LS.set("cloud_rev",cloudRev)}
+ if(extra&&!cloudBusy)cloudTouch();
+ return changed;
+}
+async function cloudPush(){
+ if(cloudBusy)return;cloudBusy=true;
+ try{
+  const st=cloudState();if(st.rev<cloudRev)st.rev=cloudRev+1;
+  const r=await fetch(CLOUD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(st)});
+  if(r.ok){cloudRev=st.rev;LS.set("cloud_rev",cloudRev)}
+ }catch(e){}
+ cloudBusy=false;
+}
+function cloudTouch(){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>{cloudPush();setTimeout(()=>{if(!cloudBusy)cloudPush()},1200)},700)}
+async function cloudInit(){const remote=await cloudGet();if(cloudApply(remote))return;const local=cloudState();if(local.rev)cloudPush()}
 const subsL={};
+const fireL={};
 function admCfg(){
  const c=LS.get("admin_access_v2",null);
  if(c&&Array.isArray(c.names)&&c.names.length&&typeof c.keyword==="string"&&c.keyword)return c;
@@ -341,9 +424,10 @@ function applyChatCfg(){const c=chatCfg();$("#aib").style.display=c.on?"flex":"n
 function localSnap(name){const data=LS.get("db_"+name,{});return{docs:Object.keys(data).map(id=>({id,data:()=>data[id]}))}}
 function localDb(){return{collection(name){
   if(!subsL[name])subsL[name]=new Set();
-  const fire=()=>{const s=localSnap(name);subsL[name].forEach(cb=>{try{cb(s)}catch(e){}})};
+  if(!fireL[name])fireL[name]=new Set();
+  const fire=()=>{const s=localSnap(name);subsL[name].forEach(cb=>{try{cb(s)}catch(e){}});if(name==="catalog"||name==="orders")cloudTouch()};
   return{
-    onSnapshot(cb,err){subsL[name].add(cb);try{cb(localSnap(name))}catch(e){};return()=>subsL[name].delete(cb)},
+    onSnapshot(cb,err){subsL[name].add(cb);fireL[name].add(cb);try{cb(localSnap(name))}catch(e){};return()=>{subsL[name].delete(cb);fireL[name].delete(cb)}},
     doc(id){return{
       async set(v){const all=LS.get("db_"+name,{});all[id]=v;LS.set("db_"+name,all);fire()},
       async update(v){const all=LS.get("db_"+name,{});all[id]={...(all[id]||{}),...v};LS.set("db_"+name,all);fire()},
@@ -356,28 +440,37 @@ const localUser={id:async()=>{let id=LS.get("uid","");if(!id){id="local"+Date.no
   try{user=await claude.use("user");db=await claude.use("db")}catch(e){}
   if(!user)user=localUser;
   if(!db)db=localDb();
+  await cloudInit();
   renderAdmCfg();renderChatCfg();applyChatCfg();
   $("#aip").classList.remove("on");
   $("#lock").classList.remove("on");
   if(location.hash==="#admin")location.hash="";
   await Promise.resolve();
   route();
-  try{db.collection("catalog").onSnapshot(s=>{prods=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.t||0)-(b.t||0));showCat()},()=>{});db.collection("kb").onSnapshot(s=>{kb=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.q&&x.a)},()=>{})}catch(e){}
+  try{db.collection("catalog").onSnapshot(s=>{prods=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));showCat()},()=>{});db.collection("kb").onSnapshot(s=>{kb=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.q&&x.a)},()=>{})}catch(e){}
+  renderCoupons();renderCart();renderCpList();renderSources();renderGate();
+  if(!LS.get("ct_sess",null)&&!LS.get("ct_gate_done",false))$("#gate").classList.add("on");
+  setInterval(async()=>{const r=await cloudGet();if(r)cloudApply(r)},25000);
 })();
 let prods=[],filt="Todos";$("#chips").addEventListener("click",e=>{if(e.target.dataset.f){filt=e.target.dataset.f;showCat()}});
 function showCat(){
  $("#chips").innerHTML=["Todos","Brinquedo tradicional","Impressão 3D","Personalizado"].map(c=>`<button class="chip${c===filt?" on":""}" data-f="${c}">${c}</button>`).join("");
  const vis=prods.filter(p=>filt==="Todos"||p.c===filt);$("#semprod").style.display=vis.length?"none":"block";
- $("#cat").innerHTML=vis.map(p=>`<div class="card pc in" style="--c:var(--y)"><div class="im">${p.img?`<img loading="lazy" src="${esc(p.img)}" alt="${esc(p.n)}">`:esc(p.e||"🎁")}</div><div class="in2"><span class="tag">${esc(p.c)}</span><h3>${esc(p.n)}</h3><div class="pr">R$ ${esc(p.v)}</div><button class="btn sm" data-i="${prods.indexOf(p)}">Quero este</button><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Olá! Tenho interesse em "+p.n+" (R$ "+p.v+")")}">Perguntar no WhatsApp</a></div></div>`).join("");
- $("#plist").innerHTML=prods.map(p=>`<div class="pcd">${p.img?`<img src="${esc(p.img)}" style="width:100%;height:120px;object-fit:cover;border-radius:10px">`:`<div style="font-size:3rem;text-align:center">${esc(p.e||"🎁")}</div>`}<b>${esc(p.n)}</b><input class="pp" data-pid="${esc(p.id)}" value="${esc(p.v)}" style="padding:6px" title="Preço (R$)"><button class="btn sm" data-del="${esc(p.id)}" style="background:var(--r);color:#fff;width:100%">Remover produto</button></div>`).join("");
+ $("#cat").innerHTML=vis.map(p=>`<div class="card pc in" style="--c:var(--y)"><div class="im">${p.img?`<img loading="lazy" src="${esc(p.img)}" alt="${esc(p.n)}">`:esc(p.e||"🎁")}</div><div class="in2"><span class="tag">${esc(p.c)}</span><h3>${esc(p.n)}</h3><div class="pr">R$ ${esc(p.v)}</div><button class="btn sm" data-i="${prods.indexOf(p)}">Quero este</button><button class="btn alt sm" data-add="${esc(p.id)}">🛒 Adicionar ao carrinho</button><a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Olá! Tenho interesse em "+p.n+" (R$ "+p.v+")")}">Perguntar no WhatsApp</a></div></div>`).join("");
+ $("#plist").innerHTML=prods.map(p=>`<div class="pcd">${p.img?`<img src="${esc(p.img)}" style="width:100%;height:120px;object-fit:cover;border-radius:10px">`:`<div style="font-size:3rem;text-align:center">${esc(p.e||"🎁")}</div>`}<b>${esc(p.n)}</b><input class="pn2" data-pid="${esc(p.id)}" value="${esc(p.n)}" style="padding:6px" title="Nome do produto"><input class="pp" data-pid="${esc(p.id)}" value="${esc(p.v)}" style="padding:6px" title="Preço (R$)"><button class="btn sm" data-del="${esc(p.id)}" style="background:var(--r);color:#fff;width:100%">Remover produto</button></div>`).join("");
 }
-$("#cat").addEventListener("click",e=>{const i=e.target.dataset?.i;if(i==null)return;const p=prods[i],f=$("#f");f.desc.value="Quero: "+p.n+" (R$ "+p.v+")";f.cat.value=p.c;$("#pedido").scrollIntoView()});
+$("#cat").addEventListener("click",e=>{
+ const add=e.target.dataset?.add;
+ if(add){cartAdd(add);return}
+ const i=e.target.dataset?.i;if(i==null)return;const p=prods[i],f=$("#f");f.desc.value="Quero: "+p.n+" (R$ "+p.v+")";f.cat.value=p.c;$("#pedido").scrollIntoView()
+});
 async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,800/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*k;c.height=b.height*k;c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.82))}
 $("#padd").onclick=async()=>{const n=$("#pn").value.trim();if(!n||!db)return;const btn=$("#padd");btn.textContent="Salvando...";let img="";const f=$("#pf").files[0];
- if(f){try{const a=await claude.use("assets");if(a){const r=await a.upload(await shrink(f));img=r.url}else toast("Não foi possível enviar a foto agora; o produto será salvo sem foto.")}catch(x){toast("A foto não foi enviada; o produto será salvo sem foto.")}}
+ if(f){try{const a=await claude.use("assets");if(a){const r=await a.upload(await shrink(f));img=r.url}}catch(x){}
+  if(!img){try{const b=await shrink(f);img=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})}catch(x){toast("Não foi possível ler a foto; produto será salvo sem foto.")}}}
  await db.collection("catalog").doc("p"+Date.now()).set({e:$("#pe").value||"🎁",n,v:$("#pv").value||"0",c:$("#pc").value,img,t:Date.now()});
- $("#pn").value=$("#pv").value=$("#pe").value=$("#pf").value="";btn.textContent="Adicionar produto"};
-$("#plist").addEventListener("change",e=>{const id=e.target.dataset?.pid;if(id)db.collection("catalog").doc(id).update({v:e.target.value})});
+ $("#pn").value=$("#pv").value=$("#pe").value=$("#pf").value="";btn.textContent="Adicionar produto";toast("Produto adicionado ao catálogo ✅")};
+$("#plist").addEventListener("change",e=>{const id=e.target.dataset?.pid;if(!id)return;if(e.target.classList.contains("pp"))db.collection("catalog").doc(id).update({v:e.target.value});if(e.target.classList.contains("pn2"))db.collection("catalog").doc(id).update({n:e.target.value})});
 $("#plist").addEventListener("click",e=>{const id=e.target.dataset?.del;if(id)sure(e.target,async()=>{try{await db.collection("catalog").doc(id).delete();toast("Produto removido ✅")}catch(x){toast("Não consegui remover: "+(x.message||x.code||"erro"))}})});
 // pedido
 $("#f").addEventListener("submit",async e=>{
@@ -387,6 +480,7 @@ $("#f").addEventListener("submit",async e=>{
   if(db){try{const uid=await user.id();o.uid=uid;const f={["o_"+id]:o},ref=db.collection("orders").doc(uid);try{await ref.update(f)}catch(x){await ref.set(f)}}catch(x){}}
   $("#num").textContent=id;
   $("#pixbox").style.display=d.pag==="Pix"?"block":"none";
+  cartSet({});LS.set("ct_coupon",null);renderCart();
   const msg=`Olá! Pedido ${id} – Crazy Toys%0A${[["Nome",d.nome],["Categoria",d.cat],["Ideia",d.desc],["Qtd",d.qtd],["Prazo",d.prazo],["Cidade",d.end],["Pagamento",d.pag],["Entrega","Retirada em Tubarão (SC)"]].map(([k,v])=>k+": "+encodeURIComponent(v||"-")).join("%0A")}`;
   $("#wsend").href=`https://wa.me/${WA}?text=${msg}`;
   $("#ok").classList.add("on");confete();e.target.reset();
@@ -430,6 +524,7 @@ const CI={
 function mk(){const b=Brain();for(const k in CI)b.add(k,CI[k][0]);kb.forEach((x,i)=>b.add("kb"+i,[x.q]));return b}
 function findProd(q){const qt=new Set(toks(q));let b=null,bs=0;prods.forEach(p=>{const pt=toks(p.n);if(!pt.length)return;const h=pt.filter(w=>qt.has(w)).length/pt.length;if(h>bs){bs=h;b=p}});return bs>=.5||(b&&toks(b.n).some(w=>w.length>=5&&qt.has(w)))?b:null}
 function crazyIA(q){
+ const s=srcAnswer(q);if(s)return s;
  const r=mk().ask(q);if(r.s>=.4&&r.id.startsWith("kb"))return kb[+r.id.slice(2)].a;
  const p=findProd(q);if(p){lastP=p;return prodTxt(p)}
  if(r.s>=.4)return CI[r.id][1]();
@@ -452,7 +547,8 @@ const AI={
  gaps:[["o que clientes perguntaram","perguntas sem resposta","o que nao soube responder","duvidas dos clientes"],()=>gaps.length?"❓ Perguntas que não soube responder:\n"+gaps.slice(0,10).map(g=>"• "+g.q).join("\n")+"\nEnsine: ensinar: pergunta => resposta":"Nenhuma pergunta sem resposta por enquanto."],
  ajuda:[["o que voce sabe fazer","ajuda","comandos","como te ensinar","o que voce faz"],()=>"Eu analiso seus pedidos, produtos e financeiro: resumo, saldo, pagamentos pendentes, perdas, dicas de vendas, ideias de Instagram e preços. Para me ensinar uma resposta ao cliente: ensinar: pergunta => resposta. Para apagar: esquecer: pergunta."]};
 function mkA(){const b=Brain();for(const k in AI)b.add(k,AI[k][0]);return b}
-async function adminIA(q){
+ async function adminIA(q){
+ const s=srcAnswer(q);if(s)return s;
  let m=q.match(/^ensinar?:?\s*(.+?)\s*(=>|->)\s*(.+)$/i);
  if(m){if(!db)return"Sem conexão com o banco agora.";await db.collection("kb").doc("k"+Date.now()).set({q:m[1],a:m[3],t:Date.now()});return"Aprendi! ✅ Quando um cliente perguntar algo parecido com \""+m[1]+"\", eu respondo isso."}
  m=q.match(/^esquecer:?\s*(.+)$/i);
@@ -498,6 +594,167 @@ $("#chatTest").onclick=()=>{
  location.hash="";
  setTimeout(()=>{applyChatCfg();$("#aip").classList.add("on");if(!$("#aim").children.length)addMsg("b",chatCfg().greeting)},0);
 };
+
+/* ===== Conta do cliente (criar/entrar) ===== */
+function sess(){return LS.get("ct_sess",null)}
+function setSess(s){LS.set("ct_sess",s);renderGate()}
+function normMail(m){return (m||"").trim().toLowerCase()}
+async function createAcc(name,mail,tel,pass){
+ const accounts=LS.get("db_accounts",{}),id="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ accounts[normMail(mail)]={id,name:name.trim(),mail:normMail(mail),tel:(tel||"").trim(),hash:await sha(pass),t:Date.now()};
+ LS.set("db_accounts",accounts);cloudTouch();setSess({id,mail:normMail(mail),name:name.trim(),tel:(tel||"").trim()});
+}
+async function loginAcc(mail,pass){
+ const a=LS.get("db_accounts",{})[normMail(mail)];
+ if(!a)return false;
+ if(a.hash!==(await sha(pass)))return false;
+ setSess({id:a.id,mail:a.mail,name:a.name,tel:a.tel});return true;
+}
+function renderGate(){
+ const s=sess();
+ if(s){$("#gateSkip").textContent="Sair da conta ("+s.name+")";$("#gateSkip").dataset.out="1"}
+ else{$("#gateSkip").textContent="Continuar sem conta";delete $("#gateSkip").dataset.out}
+}
+document.querySelectorAll("[data-gate]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-gate]").forEach(x=>x.classList.toggle("on",x===b));
+ $("#gateLogin").style.display=b.dataset.gate==="login"?"grid":"none";
+ $("#gateSignup").style.display=b.dataset.gate==="signup"?"grid":"none";
+});
+$("#gateLogin").onsubmit=async e=>{
+ e.preventDefault();
+ const ok=await loginAcc($("#gMailL").value,$("#gPassL").value);
+ if(!ok){toast("E-mail ou senha incorretos.");return}
+ $("#gPassL").value="";$("#gate").classList.remove("on");toast("Bem-vindo de volta, "+sess().name+"! 🎉");
+};
+$("#gateSignup").onsubmit=async e=>{
+ e.preventDefault();
+ const mail=normMail($("#gMail").value),pass=$("#gPass").value;
+ if(LS.get("db_accounts",{})[mail]){toast("Esse e-mail já tem conta. Faça login.");return}
+ await createAcc($("#gName").value,mail,$("#gTel").value,pass);
+ $("#gPass").value="";$("#gate").classList.remove("on");toast("Conta criada! Bem-vindo, "+sess().name+"! 🎉");
+};
+$("#gateSkip").onclick=e=>{
+ e.preventDefault();
+ if(e.currentTarget.dataset.out){setSess(null);$("#gate").classList.add("on");toast("Você saiu da conta.");return}
+ LS.set("ct_gate_done",true);$("#gate").classList.remove("on");
+};
+
+/* ===== Carrinho de compras ===== */
+function cartGet(){return LS.get("ct_cart",{})}
+function cartSet(c){LS.set("ct_cart",c);renderCart()}
+function cartAdd(pid){
+ if(!prods.some(p=>p.id===pid))return;
+ const c=cartGet();c[pid]=(c[pid]||0)+1;cartSet(c);toast("Adicionado ao carrinho 🛒");
+}
+function cartCount(){const c=cartGet();return Object.values(c).reduce((t,q)=>t+q,0)}
+function cartSubtotal(){const c=cartGet();return prods.reduce((t,p)=>t+(c[p.id]?num(p.v)*c[p.id]:0),0)}
+function cartItems(){const c=cartGet();return prods.filter(p=>c[p.id]).map(p=>({p,q:c[p.id]}))}
+function appliedCoupon(){const c=LS.get("ct_coupon",null);if(!c)return null;const live=LS.get("db_coupons",{})[c.code];return live&&live.on!==false&&live.pct>0?live:null}
+function cartDiscount(){const cp=appliedCoupon();return cp?cartSubtotal()*(cp.pct/100):0}
+function renderCart(){
+ $("#cartCount").textContent=cartCount();
+ const items=cartItems();
+ $("#cartItems").innerHTML=items.length?items.map(({p,q})=>`<div class="cartItem">${p.img?`<img src="${esc(p.img)}" alt="">`:`<div class="em">${esc(p.e||"🎁")}</div>`}<div><b>${esc(p.n)}</b><small>R$ ${esc(p.v)} · ${q} un.</small><small>R$ ${(num(p.v)*q).toFixed(2).replace(".",",")}</small></div><div class="ctl"><button data-dec="${esc(p.id)}">−</button><b>${q}</b><button data-inc="${esc(p.id)}">+</button><button data-del="${esc(p.id)}" title="Remover" style="background:var(--r)">✕</button></div></div>`).join(""):'<p class="note" style="margin:0">Seu carrinho está vazio. Toque em 🛍️ nos produtos para adicionar.</p>';
+ const sub=cartSubtotal(),disc=cartDiscount(),cp=appliedCoupon();
+ $("#cartTotals").innerHTML=items.length?`<div><span>Subtotal</span><b>R$ ${sub.toFixed(2).replace(".",",")}</b></div>${cp?`<div style="color:var(--y)"><span>Cupom ${esc(cp.code)} (−${cp.pct}%)</span><b>−R$ ${disc.toFixed(2).replace(".",",")}</b></div>`:""}<div class="big"><span>Total</span><b>R$ ${(sub-disc).toFixed(2).replace(".",",")}</b></div><small style="color:var(--mut)">${cp?"Desconto já aplicado no total.":"Tem cupom? Aplique no formulário do pedido."}</small>`:"";
+ $("#cartBuy").style.display=items.length?"block":"none";
+}
+$("#cartItems").addEventListener("click",e=>{
+ const c=cartGet(),d=e.target.dataset;
+ if(d.inc){c[d.inc]=(c[d.inc]||0)+1;cartSet(c)}
+ if(d.dec){c[d.dec]=(c[d.dec]||0)-1;if(c[d.dec]<=0)delete c[d.dec];cartSet(c)}
+ if(d.del){delete c[d.del];cartSet(c)}
+});
+$("#cartOpen").onclick=()=>{$("#cartPanel").classList.add("on");renderCart()};
+$("#cartClose").onclick=e=>{e.preventDefault();$("#cartPanel").classList.remove("on")};
+$("#cartKeep").onclick=e=>{e.preventDefault();$("#cartPanel").classList.remove("on")};
+$("#cartBuy").onclick=()=>{
+ const items=cartItems();if(!items.length)return;
+ const cp=appliedCoupon(),sub=cartSubtotal(),disc=cartDiscount();
+ const f=$("#f");
+ f.desc.value="Carrinho:\n"+items.map(({p,q})=>`• ${p.n} (R$ ${p.v}) × ${q} = R$ ${(num(p.v)*q).toFixed(2).replace(".",",")}`).join("\n")+`\nSubtotal: R$ ${sub.toFixed(2).replace(".",",")}`+(cp?`\nCupom ${cp.code} (−${cp.pct}%): −R$ ${disc.toFixed(2).replace(".",",")}`:"")+`\nTotal: R$ ${(sub-disc).toFixed(2).replace(".",",")}`;
+ f.cat.value=items[0].p.c||"Personalizado";f.qtd.value=cartCount();
+ if(cp)f.cupom.value=cp.code;
+ $("#cartPanel").classList.remove("on");
+ $("#pedido").scrollIntoView();toast("Revise o pedido e envie. 👍");
+};
+
+/* ===== Cupons ===== */
+function renderCoupons(){
+ const all=LS.get("db_coupons",{}),list=Object.values(all).filter(c=>c.on!==false&&c.pct>0).sort((a,b)=>(b.t||0)-(a.t||0));
+ $("#couponList").innerHTML=list.length?list.map(c=>`<div class="couponCard"><div><b>${esc(c.code)}</b><small>${c.pct}% de desconto no total do pedido</small></div><button class="btn sm" data-copy="${esc(c.code)}" type="button">Copiar código</button></div>`).join(""):'<p class="note" style="margin:0;text-align:center">Nenhum cupom ativo agora. Volte depois — pode ter novidade! 🎁</p>';
+ renderCart();
+}
+$("#couponList").addEventListener("click",async e=>{
+ const code=e.target.dataset?.copy;if(!code)return;
+ try{await navigator.clipboard.writeText(code);toast("Código "+code+" copiado!")}catch(x){$("#couponInput").value=code;toast("Código copiado para o campo ao lado.")}
+});
+$("#couponGo").onclick=()=>{
+ const code=$("#couponInput").value.trim().toUpperCase();
+ if(!code){toast("Digite o código do cupom.");return}
+ const c=LS.get("db_coupons",{})[code];
+ if(!c||c.on===false||!(c.pct>0)){const m=$("#couponMsg");m.style.display="block";m.style.color="var(--r)";m.textContent="Cupom inválido ou expirado.";toast("Cupom inválido.");return}
+ LS.set("ct_coupon",{code,pct:c.pct});renderCart();
+ const m=$("#couponMsg");m.style.display="block";m.style.color="var(--g)";m.textContent=`Cupom ${code} aplicado: ${c.pct}% de desconto! 🎉`;
+ $("#fcupom").value=code;toast("Cupom aplicado ✅");
+};
+
+/* ===== Fontes de pesquisa do assistente (painel) ===== */
+function sourcesList(){return Object.values(LS.get("db_sources",{})).sort((a,b)=>(b.t||0)-(a.t||0))}
+function renderSources(){
+ const L=sourcesList();
+ $("#srcList").innerHTML=L.length?L.map(s=>`<div class="fi" style="--c:var(--b)"><div><b>${esc(s.titulo)}</b><small>${esc((s.texto||"").slice(0,140))}${s.texto&&s.texto.length>140?"…":""}</small>${s.link?`<small><a href="${esc(s.link)}" target="_blank" rel="noopener" style="color:var(--b)">${esc(s.link)}</a></small>`:""}</div><span></span><button class="btn sm sdel" data-sid="${esc(s.id)}" style="background:var(--r);color:#fff">Excluir</button></div>`).join(""):'<p class="note" style="margin:0">Nenhuma fonte ainda. Adicione preços, prazos, endereço, regras de venda — o assistente usa isso para responder os clientes.</p>';
+}
+function srcScore(q,src){
+ const qt=toks(q),txt=norm(src.titulo+" "+(src.texto||"")+" "+(src.link||"")),tt=txt.split(/\s+/).filter(w=>w&&w.length>3).map(stem);
+ if(!tt.length)return 0;
+ let hit=0;qt.forEach(w=>{if(tt.includes(w))hit++});
+ return hit/Math.max(1,qt.length);
+}
+function searchSources(q,best=.34){
+ let b=null,bs=best;
+ sourcesList().forEach(s=>{const sc=srcScore(q,s);if(sc>bs){bs=sc;b=s}});
+ return b;
+}
+$("#cpAdd").onclick=()=>{
+ const code=$("#cpCode").value.trim().toUpperCase().replace(/\s+/g,""),pct=parseFloat($("#cpPct").value);
+ if(!code||!(pct>0)||pct>100){toast("Informe o código e uma porcentagem entre 1 e 100.");return}
+ const all=LS.get("db_coupons",{});all[code]={code,pct,on:true,t:Date.now()};
+ LS.set("db_coupons",all);cloudTouch();
+ $("#cpCode").value="";$("#cpPct").value="";
+ renderCoupons();renderCpList();toast("Cupom "+code+" criado ✅");
+};
+function renderCpList(){
+ const all=Object.values(LS.get("db_coupons",{})).sort((a,b)=>(b.t||0)-(a.t||0));
+ $("#cpList").innerHTML=all.length?all.map(c=>`<div class="fi" style="--c:${c.on===false?"var(--r)":"var(--y)"}"><div><b>${esc(c.code)}</b><small>${c.pct}% de desconto · ${c.on===false?"desativado":"ativo para todos os clientes"}</small></div><b style="color:var(--y)">−${c.pct}%</b><span style="display:flex;gap:8px"><button class="btn sm cpon" data-code="${esc(c.code)}" style="background:#ffffff18;color:var(--tx);box-shadow:none">${c.on===false?"Ativar":"Desativar"}</button><button class="btn sm cpdel" data-code="${esc(c.code)}" style="background:var(--r);color:#fff">Excluir</button></span></div>`).join(""):'<p class="note" style="margin:0">Nenhum cupom criado ainda.</p>';
+}
+$("#cpList").addEventListener("click",e=>{
+ const code=e.target.dataset?.code;if(!code)return;
+ const all=LS.get("db_coupons",{});
+ if(e.target.classList.contains("cpdel"))sure(e.target,()=>{delete all[code];LS.set("db_coupons",all);cloudTouch();renderCpList();renderCoupons();toast("Cupom excluído.")});
+ if(e.target.classList.contains("cpon")){all[code].on=all[code].on===false;LS.set("db_coupons",all);cloudTouch();renderCpList();renderCoupons();toast(all[code].on?"Cupom ativado ✅":"Cupom desativado.")}
+});
+
+$("#srcAdd").onclick=async()=>{
+ const titulo=$("#srcT").value.trim(),texto=$("#srcX").value.trim(),link=$("#srcL").value.trim();
+ if(!titulo||!texto){toast("Preencha o título e o conteúdo da fonte.");return}
+ const id="s"+Date.now().toString(36);
+ const all=LS.get("db_sources",{});all[id]={id,titulo,texto,link,t:Date.now()};
+ LS.set("db_sources",all);cloudTouch();
+ $("#srcT").value="";$("#srcX").value="";$("#srcL").value="";
+ renderSources();toast("Fonte salva. O assistente já pode usá-la ✅");
+};
+$("#srcList").addEventListener("click",e=>{
+ const id=e.target.dataset?.sid;if(!id)return;
+ sure(e.target,()=>{const all=LS.get("db_sources",{});delete all[id];LS.set("db_sources",all);cloudTouch();renderSources();toast("Fonte excluída.")});
+});
+function srcAnswer(q){
+ const s=searchSources(q);
+ if(!s)return null;
+ let out="📌 "+s.titulo+"\n"+s.texto;
+ if(s.link)out+="\n🔗 "+s.link;
+ return out;
+}
 async function route(){
   const isA=location.hash==="#admin";
   if(!isA){document.body.classList.remove("isadmin");unlocked=false;$("#lock").classList.remove("on");return}
