@@ -161,7 +161,7 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
 <div id="site">
 <header>
   <a class="brand" href="#top" aria-label="Crazy Toys"><span class="lg" role="img" aria-label="Logo Crazy Toys"></span><span class="logo">Crazy Toys</span></a>
-  <nav><a href="#catalogo">Produtos</a><a href="#como">Como Funciona</a><a href="#pedido">Contato</a><a class="btn sm" href="#pedido">Fazer Pedido</a><button class="btn sm cartBtn" id="cartOpen" type="button" style="animation:none">🛒 Carrinho <b id="cartCount">0</b></button></nav>
+  <nav><a href="#catalogo">Produtos</a><a href="#como">Como Funciona</a><a href="#pedido">Contato</a><a class="btn sm" href="#pedido">Fazer Pedido</a><button class="btn sm" id="acctOpen" type="button" style="animation:none">👤 Minha conta</button><button class="btn sm cartBtn" id="cartOpen" type="button" style="animation:none">🛒 Carrinho <b id="cartCount">0</b></button></nav>
 </header>
 <main id="top">
 <section class="hero">
@@ -563,7 +563,7 @@ async function ask(){const q=$("#aiq").value.trim();if(!q||busy)return;$("#aiq")
  if(/^#?(admin|painel)$/i.test(q)){addMsg("u",q);addMsg("b","Abrindo o painel. Digite seu nome e a palavra-chave.");$("#aip").classList.remove("on");location.hash="#admin";route();return}
  busy=true;addMsg("u",q);const w=addMsg("b","Digitando...");w.style.whiteSpace="pre-wrap";await sleep(350);let t;try{t=crazyIA(q)}catch(e){t="Não consegui responder agora. Fale com a gente pelo WhatsApp "+WAL+"."}w.textContent=t;busy=false}
 $("#ais").onclick=ask;$("#aiq").addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
-async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function sha(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h1=0x811c9dc5,h2=0x01000193;for(let i=0;i<t.length;i++){h1=Math.imul(h1^t.charCodeAt(i),16777619)>>>0;h2=Math.imul(h2^t.charCodeAt(i),2246822519)>>>0}return h1.toString(16).padStart(8,"0")+h2.toString(16).padStart(8,"0")}}
 async function tryPw(){const c=admCfg(),n=normAdm($("#pwname").value),k=normAdm($("#pw").value),ok=c.names.some(x=>normAdm(x)===n)&&k===normAdm(c.keyword);if(ok){unlocked=true;$("#pwname").value="";$("#pw").value="";$("#pwerr").style.display="none";$("#lock").classList.remove("on");renderAdmCfg();renderChatCfg();route()}else{$("#pwerr").style.display="block";$("#pwname").select()}}
 $("#pwgo").onclick=tryPw;$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")tryPw()});$("#pwname").addEventListener("keydown",e=>{if(e.key==="Enter")tryPw()});
 $("#pwx").onclick=e=>{e.preventDefault();$("#lock").classList.remove("on");location.hash=""};
@@ -666,6 +666,7 @@ $("#cartItems").addEventListener("click",e=>{
  if(d.del){delete c[d.del];cartSet(c)}
 });
 $("#cartOpen").onclick=()=>{$("#cartPanel").classList.add("on");renderCart()};
+$("#acctOpen").onclick=()=>{$("#gate").classList.add("on");renderGate()};
 $("#cartClose").onclick=e=>{e.preventDefault();$("#cartPanel").classList.remove("on")};
 $("#cartKeep").onclick=e=>{e.preventDefault();$("#cartPanel").classList.remove("on")};
 $("#cartBuy").onclick=()=>{
