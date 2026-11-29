@@ -2,13 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="Crazy Toys: brinquedos tradicionais, impressão 3D e brinquedos personalizados. Retirada em Tubarão (SC) ou entrega pelo correio.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crazy Toys – Brinquedos, Impressão 3D e Personalizados</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070b2e;--bg2:#1d0b45;--card:rgba(255,255,255,.05);--tx:#f4f3ff;--mut:#b9b6e6;--y:#ffd93d;--g:#4ade80;--p:#c084fc;--b:#38bdf8;--r:#fb7185;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
 body{font-family:Poppins,system-ui,sans-serif;color:var(--tx);background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh;overflow-x:hidden}
 h1,h2,h3,.logo{font-family:Fredoka,system-ui,sans-serif}
 .bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -153,6 +154,62 @@ body.isadmin #site{display:none}body.isadmin #admin{display:block}
 .couponCard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px dashed var(--y);border-radius:14px;padding:12px 16px}.couponCard b{color:var(--y);letter-spacing:1px}.couponCard small{display:block;color:var(--mut)}
 .sync{font-size:.8rem;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sync i{width:9px;height:9px;border-radius:99px;background:var(--g);display:inline-block}.sync.off i{background:var(--r)}
 .pdesc{color:var(--mut);font-size:.85rem;line-height:1.4}.pdestaque{position:absolute;top:8px;right:8px;background:var(--y);color:#1a1033;padding:3px 9px;border-radius:99px;font-size:.7rem;font-weight:700}
+
+/* ===== tema claro (padrão) ===== */
+:root{color-scheme:light;--bg:#f5f7fc;--bg2:#eaeef9;--card:#fff;--sf:#fff;--tx:#14173a;--mut:#5a6188;--bd:#e3e7f3;--y:#b7791f;--g:#15803d;--p:#6d28d9;--b:#1d4ed8;--r:#dc2626;--sh:0 8px 30px rgba(20,23,58,.08)}
+header{background:rgba(255,255,255,.88);border-bottom-color:var(--bd)}
+.card,form,.tr,details,.panel,.pcd,.fi,.bars,.couponCard,.stat,.atop,.oc,.mission,.nlist span{border-color:var(--bd);box-shadow:var(--sh)}
+.card span.ic,.atop,.oc,.mission,.vals span{background:linear-gradient(135deg,#eef1fa,#f8f9fd);border-color:var(--bd)}
+.card span.ic{color:var(--c,var(--p))}
+.mission{background:linear-gradient(145deg,#fff,#f5f7fc)}
+.mission p{color:var(--tx)}
+input,select,textarea{background:#fff;border-color:var(--bd);color:var(--tx)}
+select option{background:#fff;color:var(--tx)}
+.box{background:linear-gradient(160deg,#fff,#f5f7fc);color:var(--tx)}
+.pix{background:#eef1fa;color:var(--tx)}
+.toast{background:#fff;color:var(--tx);box-shadow:var(--sh)}
+.col,.aam,.cartItem,.cartItem .ctl button{background:#f2f5fb}
+.cartItem .ctl button{color:var(--tx)}
+.cartTotal{border-top-color:var(--bd)}
+#cartPanel{background:rgba(10,12,30,.55)}
+.cartDrawer{background:linear-gradient(160deg,#fff,#f5f7fc);border-left-color:var(--y);color:var(--tx)}
+#aip{background:#fff;border-color:var(--bd)}
+.ah{background:linear-gradient(90deg,#6d28d926,#1d4ed826)}
+.m.b{background:#eef1fa}
+.af{border-top-color:var(--bd)}
+.chip{border-color:var(--bd)}
+.pc .im{background:#eaeef9}
+.lg.hero{box-shadow:0 0 50px #6d28d933,0 0 0 8px #14173a0d}
+.badge{color:#fff}
+h2::after{background:linear-gradient(90deg,var(--b),var(--p),var(--y))}
+
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#070b2e;--bg2:#1d0b45;--card:rgba(255,255,255,.05);--sf:#120d3c;--tx:#f4f3ff;--mut:#b9b6e6;--bd:#ffffff22;--y:#ffd93d;--g:#4ade80;--p:#c084fc;--b:#38bdf8;--r:#fb7185;--sh:0 8px 30px rgba(0,0,0,.35)}
+header{background:rgba(11,16,64,.85);border-bottom-color:#fff2}
+.card,form,.tr,details,.panel,.pcd,.fi,.bars,.couponCard,.stat,.atop,.oc,.mission,.nlist span{border-color:#ffffff22;box-shadow:0 8px 30px #0007}
+.card span.ic,.atop,.oc,.mission,.vals span{background:linear-gradient(135deg,#ffffff14,#ffffff05);border-color:#ffffff2a}
+.card span.ic{color:var(--c,var(--p))}
+.mission{background:linear-gradient(145deg,#ffffff18,#ffffff06)}
+.mission p{color:#e6e4ff}
+input,select,textarea{background:#0b104099;border-color:#fff3;color:var(--tx)}
+select option{background:#1b1050;color:var(--tx)}
+.box{background:linear-gradient(160deg,#1b1a6b,#3b1580);color:var(--tx)}
+.pix{background:#0006;color:var(--tx)}
+.toast{background:#1b1050;color:var(--tx);box-shadow:0 8px 30px #0008}
+.col,.aam,.cartItem,.cartItem .ctl button{background:#0004}
+.cartItem .ctl button{color:var(--tx)}
+.cartTotal{border-top-color:#ffffff33}
+#cartPanel{background:#000b}
+.cartDrawer{background:linear-gradient(160deg,#17104a,#2a1163);border-left-color:var(--y);color:var(--tx)}
+#aip{background:#120d3c;border-color:#ffffff33}
+.ah{background:linear-gradient(90deg,#7c5cff66,#38bdf866)}
+.m.b{background:#ffffff14}
+.af{border-top-color:#ffffff22}
+.chip{border-color:#fff3}
+.pc .im{background:#0004}
+.lg.hero{box-shadow:0 0 70px #7c5cff77,0 0 0 8px #ffffff14}
+.badge{color:#0b0f2e}
+}
 </style>
 </head>
 <body>
