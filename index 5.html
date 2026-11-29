@@ -233,6 +233,32 @@ body.dsc #dscb{display:block}body.dsc{background:linear-gradient(160deg,#3b0764,
 #np{position:fixed;right:4%;top:calc(64px + env(safe-area-inset-top,0px));width:min(340px,92%);max-height:60vh;overflow:auto;z-index:60;display:none;background:#1b1050;border:2px solid var(--p);border-radius:20px;padding:12px}#np.on{display:block}.nit{border-bottom:1px solid #fff2;padding:8px 0}.nit small{color:var(--mut)}
 #dsccd{display:none;text-align:center;margin:14px 5%;padding:18px;border:2px solid var(--y);border-radius:24px;background:#0004}#dsccd h2{color:var(--y)}.dsct{font:700 2.4rem Fredoka,sans-serif;letter-spacing:2px;animation:glow 1s infinite}
 #wxtra{display:grid;gap:10px}#welcome .wbox{max-height:92vh;overflow:auto}
+/* temas globais ativados no painel - valem para todos os clientes */
+.moodbar{display:none;position:relative;z-index:24;text-align:center;padding:9px 12px;font:700 1.02rem Fredoka,sans-serif;letter-spacing:.4px;color:#fff;border-bottom:1px solid #ffffff44}
+body[data-mood] .moodbar{display:block}
+.moodbar small{display:block;font:500 .76rem Poppins,sans-serif;opacity:.9}
+.moodgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.moodpick{border:2px solid var(--bd);border-radius:16px;padding:14px 10px;background:var(--bg);color:var(--tx);cursor:pointer;text-align:center;transition:.2s;font:600 .85rem Poppins}
+.moodpick:hover{transform:translateY(-2px);border-color:var(--p)}
+.moodpick.on{border-color:var(--p);box-shadow:0 0 0 3px #6d28d944}
+.moodpick b{display:block;font-size:1.6rem;margin-bottom:4px}
+.rphoto{display:block;width:130px;height:100px;object-fit:cover;border-radius:12px;margin-top:10px;border:2px solid var(--bd)}
+.fi img.rphoto{width:96px;height:72px}
+body[data-mood="natal"]{--bg:#7f1d1d;--bg2:#14532d;--sf:#fffaf0;--tx:#1c1917;--mut:#57534e;--bd:#fecaca;--y:#b91c1c;--g:#15803d;--p:#166534;--b:#991b1b;--r:#dc2626;background:radial-gradient(circle at 18% 8%,#fecaca66,transparent 42%),linear-gradient(160deg,#7f1d1d,#14532d)!important}
+body[data-mood="natal"] .moodbar{background:linear-gradient(90deg,#166534,#b91c1c,#166534)}
+body[data-mood="crianças"]{--bg:#fef3c7;--bg2:#fce7f3;--sf:#ffffff;--tx:#3b0764;--mut:#7c3aed;--bd:#fde68a;--y:#d97706;--g:#16a34a;--p:#9333ea;--b:#2563eb;--r:#e11d48;background:radial-gradient(circle at 80% 10%,#fde68a88,transparent 40%),linear-gradient(160deg,#fef3c7,#fce7f3)!important}
+body[data-mood="crianças"] .moodbar{background:linear-gradient(90deg,#9333ea,#f59e0b,#16a34a,#2563eb)}
+body[data-mood="black"]{--bg:#050505;--bg2:#1c1917;--sf:#111827;--tx:#fde68a;--mut:#a8a29e;--bd:#78350f;--y:#fbbf24;--g:#a3e635;--p:#f59e0b;--b:#d97706;--r:#ef4444;background:radial-gradient(circle at 50% 0%,#fbbf2422,transparent 45%),linear-gradient(160deg,#050505,#1c1917)!important}
+body[data-mood="black"] .moodbar{background:linear-gradient(90deg,#000,#fbbf24,#000);color:#111}
+body[data-mood="verao"]{--bg:#082f49;--bg2:#0891b2;--sf:#ecfeff;--tx:#083344;--mut:#155e75;--bd:#a5f3fc;--y:#f59e0b;--g:#059669;--p:#0e7490;--b:#0284c7;--r:#f43f5e;background:radial-gradient(circle at 85% 5%,#fde68a88,transparent 40%),linear-gradient(160deg,#082f49,#0891b2)!important}
+body[data-mood="verao"] .moodbar{background:linear-gradient(90deg,#0891b2,#f59e0b,#0891b2)}
+body[data-mood="carnaval"]{--bg:#3b0764;--bg2:#831843;--sf:#fff7ed;--tx:#4c1d95;--mut:#9d174d;--bd:#fbcfe8;--y:#eab308;--g:#16a34a;--p:#7e22ce;--b:#be185d;--r:#e11d48;background:radial-gradient(circle at 20% 5%,#eab30855,transparent 40%),linear-gradient(160deg,#3b0764,#831843)!important}
+body[data-mood="carnaval"] .moodbar{background:linear-gradient(90deg,#7e22ce,#eab308,#16a34a,#be185d)}
+body[data-biz="1"]{--bg:#0c0a09;--bg2:#292524;--sf:#1c1917;--tx:#fef3c7;--mut:#a8a29e;--bd:#57534e;--y:#fbbf24;--g:#84cc16;--p:#d4af37;--b:#ca8a04;--r:#f87171;background:linear-gradient(160deg,#0c0a09,#292524)!important}
+body[data-biz="1"] .moodbar{background:linear-gradient(90deg,#78350f,#d4af37,#78350f);color:#111}
+body[data-biz="1"] .card,body[data-biz="1"] .panel{border-color:#d4af3766}
+body[data-biz="1"] .logo,body[data-biz="1"] .moodbar{letter-spacing:2px}
+body[data-mood][data-mood] .card,body[data-biz="1"] .card{animation:rise .5s both}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script></head>
 <body>
@@ -259,13 +285,12 @@ body.dsc #dscb{display:block}body.dsc{background:linear-gradient(160deg,#3b0764,
 <div class="tr"><i class="ck">✓</i><b>Atendimento no WhatsApp</b><span>Tire dúvidas na hora</span></div>
 <div class="tr"><i class="ck">✓</i><b>Retirada ou correio</b><span>Ou enviamos pelo correio</span></div></div></section>
 
-<section id="ofertas" style="display:none"><h2>Ofertas por tempo limitado</h2><div class="grid" id="offl"></div></section>
-
 <section id="catalogo"><h2>Nossos produtos</h2>
 <div class="row" id="chips" style="justify-content:center;margin-bottom:16px"></div>
 <div class="tool"><input id="fq" placeholder="Buscar produto"><input id="fmin" placeholder="Preço mín." inputmode="decimal" style="max-width:130px;flex:none;min-width:0;width:120px"><input id="fmax" placeholder="Preço máx." inputmode="decimal" style="max-width:130px;flex:none;min-width:0;width:120px"><select id="fso" style="width:auto"><option value="">Ordenar</option><option value="a">Menor preço</option><option value="d">Maior preço</option></select></div>
 <div class="grid" id="cat"></div><p id="semprod" style="text-align:center;color:var(--mut);display:none">Novidades chegando! Enquanto isso, crie o seu brinquedo personalizado no formulário abaixo. ✨</p></section>
 
+<section id="ofertas" style="display:none"><h2>🔥 Produtos com desconto por tempo limitado</h2><p class="lead">Ofertas escolhidas pelo administrador. Cada uma tem a sua própria contagem regressiva.</p><div class="grid" id="offl"></div></section>
 
 <section id="produtos">
   <h2>Três jeitos de ter diversão</h2>
@@ -295,7 +320,7 @@ body.dsc #dscb{display:block}body.dsc{background:linear-gradient(160deg,#3b0764,
 <section id="votacao" style="display:none"><h2>Vote no próximo brinquedo</h2><p class="lead">Escolha qual você prefere. O mais votado vai chegar na loja!</p><div class="grid" id="pollc" style="max-width:720px;margin:auto"></div></section>
 
 <section id="avaliacoes" style="max-width:820px"><h2>Avaliações e sugestões</h2><div class="rsum" id="rsum"></div>
-<div class="panel"><h3 class="sec" style="margin:0">Avalie o nosso site</h3><div class="stars" id="stars"></div><textarea id="rtx" rows="3" maxlength="400" placeholder="Deixe sua sugestão ou comentário"></textarea><button class="btn" id="rsend" style="margin-top:10px">Enviar avaliação / sugestão</button></div>
+<div class="panel"><h3 class="sec" style="margin:0">Avalie o nosso site</h3><p class="sub">Sua avaliação e a foto do produto aparecem para todos os clientes.</p><div class="stars" id="stars"></div><textarea id="rtx" rows="3" maxlength="400" placeholder="Deixe sua sugestão ou comentário"></textarea><label class="ph" style="margin-top:10px">Foto do produto (opcional)<input id="rf" type="file" accept="image/*"></label><button class="btn" id="rsend" style="margin-top:10px">Enviar avaliação / sugestão</button></div>
 <div id="rlist" class="flist" style="margin-top:16px"></div></section>
 
 <section id="faq" style="max-width:820px"><h2>Perguntas frequentes</h2>
@@ -343,6 +368,7 @@ body.dsc #dscb{display:block}body.dsc{background:linear-gradient(160deg,#3b0764,
 <div class="fid"><div><div class="fcard"><div class="fh"><b>Crazy Toys</b><span id="fcount">0/15</span></div><div class="slots" id="slots"></div></div><p id="fmsg" class="sub" style="margin-top:12px"></p><div id="myprizes"></div></div>
 <div class="wheelbox"><div class="wheel"><span class="ptr"></span><div class="wd" id="wd"></div></div><button class="btn" id="spin" disabled>Girar a roleta</button>
 <ol class="legend"><li>Card de dinossauro</li><li>Brinquedo personalizado</li><li>Gire novamente</li><li>20% de desconto</li><li>Nada desta vez</li><li>10% de desconto</li></ol></div></div>
+<h3 class="sec" style="margin-top:26px">Meus cupons</h3><div id="mycp" class="flist"></div>
 <h3 class="sec" style="margin-top:26px">Meus pedidos</h3><div id="mine" class="flist"></div></section></div>
 <div id="pf2" class="dwp"><div class="panel" style="text-align:center"><div class="accav" id="accav"></div><label style="justify-items:center">Foto de perfil<input id="accf" type="file" accept="image/*"></label>
 <div class="pf" style="margin-top:14px;text-align:left"><label>Nome<input id="acn"></label><label>Telefone<input id="act" type="tel"></label><label>E-mail<input id="ace" type="email"></label><label>Cidade<input id="acc2"></label><label style="grid-column:1/-1">Endereço para entrega pelo correio<textarea id="aca" rows="2" placeholder="Rua, número, bairro, cidade, CEP"></textarea></label></div>
@@ -385,7 +411,7 @@ body.dsc #dscb{display:block}body.dsc{background:linear-gradient(160deg,#3b0764,
   <div class="brand"><span class="lg" role="img" aria-label="Logo Crazy Toys"></span><div><div class="logo" style="font-size:1.5rem;line-height:1.1">Crazy Toys</div><small style="color:var(--mut)">Painel do administrador</small></div></div>
   <a href="#" id="voltar" class="btn sm" style="background:#ffffff18;color:var(--tx);box-shadow:none">Ver site</a>
  </div>
- <div class="row tabs"><button class="chip on" data-tab="tabP">Pedidos</button><button class="chip" data-tab="tabC">Produtos</button><button class="chip" data-tab="tabO">Promoções</button><button class="chip" data-tab="tabV">Votação</button><button class="chip" data-tab="tabR">Avaliações</button><button class="chip" data-tab="tabF">Financeiro</button><button class="chip" data-tab="tabT">Atendimento</button><button class="chip" data-tab="tabK">Clientes</button><button class="chip" data-tab="tabG">🎁 Presentes</button><button class="chip" data-tab="tabN">🔔 Avisos</button><button class="chip" data-tab="tabA">Assistente</button></div>
+ <div class="row tabs"><button class="chip on" data-tab="tabP">Pedidos</button><button class="chip" data-tab="tabC">Produtos</button><button class="chip" data-tab="tabO">Promoções</button><button class="chip" data-tab="tabV">Votação</button><button class="chip" data-tab="tabR">Avaliações</button><button class="chip" data-tab="tabF">Financeiro</button><button class="chip" data-tab="tabT">Atendimento</button><button class="chip" data-tab="tabK">Clientes</button><button class="chip" data-tab="tabG">🎁 Presentes</button><button class="chip" data-tab="tabN">🔔 Avisos</button><button class="chip" data-tab="tabD">🎨 Visual</button><button class="chip" data-tab="tabA">Assistente</button></div>
  <div id="tabP">
   <div class="stats" id="stats"></div>
   <div class="tool"><input id="q" placeholder="Buscar por nome, número do pedido ou ideia..."><button class="btn sm" id="csv">Exportar CSV</button></div>
@@ -401,7 +427,7 @@ body.dsc #dscb{display:block}body.dsc{background:linear-gradient(160deg,#3b0764,
  <div id="tabO" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">🔥 Modo Descontaço</h3><p class="sub">Muda o visual de TODO o site, baixa todos os preços na porcentagem que você escolher e mostra a contagem regressiva.</p><div class="pf"><input id="dscp" type="number" min="1" max="90" placeholder="% de desconto (ex: 15)"><input id="dsch" type="number" min="0" placeholder="Duração: horas"><input id="dscm" type="number" min="0" placeholder="Duração: minutos"></div><p class="sub">Deixe horas e minutos vazios para ficar sem prazo. Ao acabar o tempo, tudo volta ao normal sozinho.</p><button class="btn" id="dscT">Ativar Descontaço</button></div>
 <div class="panel" style="margin-top:16px"><h3 class="sec" style="margin:0">🕒 Prazo de entrega/retirada</h3><p class="sub">Aparece no site, no carrinho e na página de pagamento.</p><div class="pf"><input id="przI" placeholder="Ex: 2 a 3 dias úteis"><button class="btn" id="przS">Salvar prazo</button></div></div>
 <div class="panel" style="margin-top:24px"><h3 class="sec" style="margin:0">Nova oferta com desconto</h3><p class="sub">Escolha o produto, o desconto e quanto tempo a oferta dura. Ela aparece para os clientes com contagem regressiva.</p><div class="pf"><select id="osel"></select><input id="opc" placeholder="Desconto (%)" inputmode="numeric"><select id="odu"><option value="1">1 hora</option><option value="6">6 horas</option><option value="12">12 horas</option><option value="24">1 dia</option><option value="72">3 dias</option><option value="168">7 dias</option></select><button class="btn" id="oadd">Criar oferta</button></div></div><h3 class="sec">Ofertas</h3><div id="olist" class="flist"></div>
-  <div class="panel" style="margin-top:24px"><h3 class="sec" style="margin:0">Novo cupom de desconto</h3><p class="sub">O cliente digita o código no carrinho.</p><div class="pf"><input id="ccode" placeholder="Código (ex: BEMVINDO10)"><select id="ctp"><option value="%">Desconto em %</option><option value="R">Desconto em R$</option></select><input id="cpct" placeholder="Valor (ex: 10)" inputmode="decimal"><input id="chs" type="number" min="0" placeholder="Validade (horas, vazio = sem prazo)"><input id="cmx" type="number" min="0" placeholder="Máx. de usos (vazio = ilimitado)"><input id="cmn" inputmode="decimal" placeholder="Pedido mínimo R$ (opcional)"><button class="btn" id="cadd">Adicionar cupom</button></div></div>
+  <div class="panel" style="margin-top:24px"><h3 class="sec" style="margin:0">Novo cupom de desconto</h3><p class="sub">O cliente digita o código no carrinho.</p><div class="pf"><input id="ccode" placeholder="Código (ex: BEMVINDO10)"><select id="ctp"><option value="%">Desconto em %</option><option value="R">Desconto em R$</option></select><input id="cpct" placeholder="Valor (ex: 10)" inputmode="decimal"><input id="chs" type="number" min="0" placeholder="Validade (horas, vazio = sem prazo)"><input id="cmx" type="number" min="0" placeholder="Máx. de usos (vazio = ilimitado)"><input id="cmn" inputmode="decimal" placeholder="Pedido mínimo R$ (opcional)"><select id="cwho"><option value="">Todos os clientes</option></select><button class="btn" id="cadd">Adicionar cupom</button></div></div>
   <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h3 class="sec" style="margin:0">Cupons</h3><button class="btn sm" id="call" style="background:var(--r);color:#fff">Remover todos</button></div><div id="clist" class="flist"></div></div>
  <div id="tabV" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Nova votação</h3><p class="sub">Coloque dois brinquedos. Os clientes votam e o mais votado aparece aqui para você comprar.</p><div class="pf"><input id="vna" placeholder="Brinquedo A"><label class="ph">Foto A<input id="vfa" type="file" accept="image/*"></label><input id="vnb" placeholder="Brinquedo B"><label class="ph">Foto B<input id="vfb" type="file" accept="image/*"></label><button class="btn" id="vgo">Iniciar votação</button></div></div><div id="vres"></div></div>
  <div id="tabR" style="display:none"><h3 class="sec" id="rvh">Avaliações</h3><div id="rvadm" class="flist"></div></div>
@@ -417,19 +443,65 @@ body.dsc #dscb{display:block}body.dsc{background:linear-gradient(160deg,#3b0764,
 <div id="tabN" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">🔔 Escrever aviso para todos</h3><p class="sub">Aparece no sininho de todos os clientes. Novas votações e ofertas avisam sozinhas.</p><div class="pf"><input id="nti" placeholder="Título"><textarea id="nbo" rows="3" placeholder="Mensagem para todos os clientes"></textarea><button class="btn" id="nsd">Enviar para todos</button></div></div><h3 class="sec">Avisos enviados</h3><div id="nli" class="flist"></div></div>
 <div id="tabG" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">🎁 Dar presente</h3><p class="sub">Escolha quem vai ganhar e o presente. O cliente recebe um aviso com confete e o presente aparece no cartão fidelidade dele.</p><div class="pf"><select id="gwho"></select><input id="gtx" placeholder="Presente (ex: Card de dinossauro)"><div class="row" style="margin:4px 0"><button class="chip" data-gp="Card de dinossauro">Card de dinossauro</button><button class="chip" data-gp="10% de desconto">10% de desconto</button><button class="chip" data-gp="20% de desconto">20% de desconto</button><button class="chip" data-gp="Brinquedo surpresa">Brinquedo surpresa</button></div><button class="btn" id="gsend">Enviar presente</button></div></div></div>
  <div id="tabM" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Adicionar administrador</h3><p class="sub">Cria um novo usuário e senha para este painel. Para ver os dados, a pessoa também precisa ter acesso de edição ao site no Claude.</p><div class="pf"><input id="mu" placeholder="Nome de usuário"><input id="mp" type="password" placeholder="Senha"><button class="btn" id="madd">Adicionar administrador</button></div></div><h3 class="sec">Administradores</h3><div id="mlist" class="flist"></div></div>
- <div id="tabA" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Assistente do negócio</h3><p class="sub">Pergunte sobre vendas, preços, divulgação e finanças. Ele usa os seus pedidos, produtos e lançamentos para dar dicas.</p>
+ <div id="tabD" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">💼 Modo negócio</h3><p class="sub">Muda o site por completo para todos os clientes: visual premium em preto e dourado, faixa exclusiva e destaques especiais.</p><button class="btn" id="bizT">Ativar modo negócio</button></div>
+  <div class="panel" style="margin-top:16px"><h3 class="sec" style="margin:0">🎨 Temas de temporada</h3><p class="sub">O tema escolhido vale para todos que acessarem o site. Escolha a duração em horas (0 = sem prazo) e toque no tema.</p>
+  <div class="pf"><input id="moodh" type="number" min="0" placeholder="Duração em horas (ex: 48)"><button class="btn sm" id="moodX" style="background:var(--r);color:#fff">Voltar ao normal</button></div>
+  <div class="moodgrid" style="margin-top:12px">
+   <button class="moodpick" data-mood-set="natal"><b>🎄</b>Natal</button>
+   <button class="moodpick" data-mood-set="crianças"><b>🎈</b>Dia das Crianças</button>
+   <button class="moodpick" data-mood-set="black"><b>🖤</b>Black Friday</button>
+   <button class="moodpick" data-mood-set="verao"><b>🏖️</b>Verão</button>
+   <button class="moodpick" data-mood-set="carnaval"><b>🎭</b>Carnaval</button>
+  </div><p class="sub" id="moodNow" style="margin-top:12px"></p></div></div>
+  <div id="tabA" style="display:none"><div class="panel"><h3 class="sec" style="margin:0">Assistente do negócio</h3><p class="sub">Pergunte sobre vendas, preços, divulgação e finanças. Ele usa os seus pedidos, produtos e lançamentos para dar dicas.</p>
   <div class="row" id="sg" style="margin-bottom:12px"><button class="chip" data-q="Dê dicas para eu vender mais">Dicas para vender mais</button><button class="chip" data-q="Faça um resumo do meu negócio hoje">Resumo do negócio</button><button class="chip" data-q="Como posso reduzir minhas perdas?">Reduzir perdas</button><button class="chip" data-q="Dê ideias de posts para o Instagram da Crazy Toys">Ideias para o Instagram</button><button class="chip" data-q="Como posso definir o preço dos meus brinquedos?">Definir preços</button></div>
   <div id="aam" class="aam"></div><div class="af" style="padding:0"><input id="aaq" placeholder="Pergunte alguma coisa..." maxlength="400"><button class="btn sm" id="aas">Enviar</button></div></div></div>
 </div>
 
 <script>
-if(!window.claude)window.claude={use:async function(){return null}};
+if(!window.claude)window.claude=(function(){
+window.__CT_CLOUD="https://api.npoint.io/5a52e9ea7a49ccb84f0e";
+window.__CT_STATE={};window.__CT_LISTENERS=[];window.__CT_REV=0;
+var CT_COLS=["catalog","orders","coupons","sources","accounts","chats","clientes","admins","finance","offers","reviews","poll","votes","loyalty","cuse","settings","notifs","contas"];
+async function ctGet(){try{var r=await fetch(window.__CT_CLOUD,{cache:"no-store"}),j=await r.json();if(j&&typeof j==="object"){window.__CT_STATE=j;window.__CT_REV=j.rev||0;CT_COLS.forEach(function(c){if(!window.__CT_STATE[c])window.__CT_STATE[c]={}});return true}}catch(e){}return false}
+async function ctPush(){try{var s=window.__CT_STATE;s.rev=Date.now();window.__CT_REV=s.rev;var r=await fetch(window.__CT_CLOUD,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(s)});return r.ok}catch(e){return false}}
+function ctNotify(){window.__CT_LISTENERS.forEach(function(f){try{f()}catch(e){}})}
+async function ctMutate(fn){await ctGet();fn(window.__CT_STATE);await ctPush();ctNotify()}
+setInterval(function(){ctGet().then(ctNotify)},3000);
+function ctSnap(c){return{docs:Object.entries(window.__CT_STATE[c]||{}).map(function(x){return{id:x[0],data:function(){return x[1]}}})}}
+function ctRef(c,id){return{
+ get:function(){return Promise.resolve({exists:!!(window.__CT_STATE[c]||{})[id],data:function(){return window.__CT_STATE[c][id]}})},
+ set:function(d){return ctMutate(function(s){s[c][id]=d})},
+ update:function(d){return ctMutate(function(s){s[c][id]=Object.assign({},s[c][id]||{},d)})},
+ delete:function(){return ctMutate(function(s){delete s[c][id]})},
+ onSnapshot:function(cb){var f=function(){cb({exists:!!(window.__CT_STATE[c]||{})[id],data:function(){return window.__CT_STATE[c][id]}})};window.__CT_LISTENERS.push(f);f();return function(){}}
+}}
+var ctDb={collection:function(c){return{get:function(){return Promise.resolve(ctSnap(c))},doc:function(id){return ctRef(c,id)},onSnapshot:function(cb){var f=function(){cb(ctSnap(c))};window.__CT_LISTENERS.push(f);f();return function(){}}}}};
+var ctUid=null;try{ctUid=localStorage.getItem("ct_uid")}catch(e){}
+if(!ctUid){ctUid="u"+Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem("ct_uid",ctUid)}catch(e){}}
+var ctUser={id:function(){return Promise.resolve(ctUid)}};
+function ctReadFile(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(b)})}
+async function ctSample(p){p=String(p||"");var a="Oi! Sou o Crazyzinho. Posso ajudar com produtos, pedidos, Pix, retirada em Tubarão (SC) e entrega pelo correio. Para falar com uma pessoa, use a aba Atendente ou o WhatsApp (48) 99208-0530.";
+if(/pre[cç]o|valor|quanto custa|produto/i.test(p))a="Os preços estão na seção Produtos. Escolha o brinquedo, adicione ao carrinho e finalize o pedido. Tem ofertas com desconto e cupons ativos!";
+else if(/pix|pagamento|pagar/i.test(p))a="Pague com Pix: a chave aparece na página de pagamento depois do pedido. Também dá para combinar pelo WhatsApp.";
+else if(/retirada|entrega|correio|envio|endere[cç]o/i.test(p))a="Você pode retirar na nossa central em Tubarão (SC) ou receber pelo correio. No pedido, mande o endereço completo.";
+else if(/pedido|status|aprova/i.test(p))a="Todo pedido passa por aprovação. Acompanhe o status em Minha conta > Meus pedidos.";
+else if(/cupom|desconto|oferta/i.test(p))a="Tem cupom ativo! Digite o código no carrinho para ganhar desconto. As ofertas aparecem com contagem regressiva na loja.";
+else if(/selo|fidelidade|roleta|pr[eê]mio/i.test(p))a="Cada item de pedido aprovado vale um selo. Com 15 selos você gira a roleta e pode ganhar prêmios!";
+return{text:a}}
+window.__ctGet=ctGet;window.__ctNotify=ctNotify;
+return{__ct:1,use:function(k){if(k==="db")return Promise.resolve(ctDb);if(k==="user")return Promise.resolve(ctUser);if(k==="assets")return Promise.resolve({upload:ctReadFile});if(k==="sample")return Promise.resolve(ctSample);if(k==="downloads")return Promise.resolve({save:function(o){var a=document.createElement("a");a.href=URL.createObjectURL(o.data);a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)}});return Promise.resolve(null)}}
+})();
+(async function(){await window.__ctGet();window.__ctNotify()})();
 (function(){var last=null;
 window._ctLast=function(){return last};window._ctUidChanged=async function(){return false};window._ctRefresh=function(){};
 claude.use("user").then(function(u){if(u&&u.id)return u.id().then(function(i){last=i})}).catch(function(){});
-window._adminLogin=async function(p){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")==="fe68a21fc76bba7b3a3d8e454eca8cd258de68fd08dddf035f23ddbdce6fc049"};
+window._adminLogin=async function(p){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")==="03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"};
 window._ctGift=async function(u,t){var d=await claude.use("db");if(!d)throw new Error("db");var ids=u==="all"?(await d.collection("clientes").get()).docs.map(function(x){return x.id}):u;
-for(var k=0;k<ids.length;k++){var ref=d.collection("loyalty").doc(ids[k]),sn=await ref.get(),cur=sn.exists?sn.data():{},pr=(cur.prizes||[]).concat([{p:t,g:1,t:new Date().toLocaleDateString("pt-BR")}]);await ref.set(Object.assign({},cur,{prizes:pr}))}};
+var pc=String(t).match(/(\d{1,2})\s*%/),pct=pc?Math.min(90,Math.max(1,+pc[1])):0;
+for(var k=0;k<ids.length;k++){var id=ids[k],ref=d.collection("loyalty").doc(id),sn=await ref.get(),cur=sn.exists?sn.data():{},pr=(cur.prizes||[]).concat([{p:t,g:1,t:new Date().toLocaleDateString("pt-BR")}]);await ref.set(Object.assign({},cur,{prizes:pr}));
+ if(pct){var code="PRESENTE"+String(id).replace(/[^A-Za-z0-9]/g,"").slice(-12).toUpperCase();await d.collection("coupons").doc(code).set({tipo:"%",valor:pct,pct,who:id,fim:0,max:0,min:0,ativo:true,t:Date.now()})}
+ await d.collection("notifs").doc("g"+Date.now()+k).set({t:"🎁 Presente da Crazy Toys",b:t+(pct?" · use o cupom "+code+" no carrinho":""),ts:Date.now()})}};
 })();
 </script>
 <script>
@@ -444,7 +516,7 @@ $("#bgfx").innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${(i*37)%9
 // animação ao rolar
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.2});
 document.querySelectorAll(".card").forEach(c=>io.observe(c));
-document.addEventListener("click",e=>{const t=e.target.dataset?.tab;if(!t)return;["tabP","tabC","tabO","tabV","tabR","tabF","tabT","tabK","tabM","tabA","tabG","tabN"].forEach(x=>document.getElementById(x).style.display=x===t?"block":"none");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t))});
+document.addEventListener("click",e=>{const t=e.target.dataset?.tab;if(!t)return;["tabP","tabC","tabO","tabV","tabR","tabF","tabT","tabK","tabM","tabA","tabG","tabN","tabD"].forEach(x=>document.getElementById(x).style.display=x===t?"block":"none");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t))});
 function confete(){const cs=["#ffd93d","#4ade80","#c084fc","#38bdf8","#fb7185"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="conf";d.style.cssText=`left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${Math.random()*.8}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
 let db=null,user=null;
 (async()=>{try{user=await claude.use("user");db=await claude.use("db")}catch(e){}route();startCustomer();startPublic();
@@ -506,7 +578,7 @@ async function askIA(q,v){if(busy)return;iaList.push({r:"u",t:q});hist.push({r:"
  catch(e){w.t=(e&&e.code==="rate_limited")?"Recebi muitas perguntas agora. Tente de novo em instantes.":"Não consegui responder agora. Fale com a gente pelo WhatsApp (48) 99208-0530."}
  busy=false;draw();if(vOn)listen()}
 async function askAt(q){
- if(!db){atList.push({r:"u",t:q},{r:"b",t:"O chat com atendente funciona para quem está logado no Claude. Fale pelo WhatsApp (48) 99208-0530."});draw();return}
+ if(!db){atList.push({r:"u",t:q},{r:"b",t:"O chat com atendente não está disponível agora. Fale pelo WhatsApp (48) 99208-0530."});draw();return}
  if(!chatName){chatName=q.slice(0,40);try{localStorage.setItem("ct_name",chatName)}catch(e){}atList.push({r:"u",t:q},{r:"b",t:"Prazer, "+chatName+"! Escreva sua mensagem e um atendente responde por aqui. Se demorar, chame no WhatsApp."});draw();return}
  try{const uid=await user.id(),ts=Date.now(),f={["m_"+ts]:{de:"c",t:q,ts},nome:chatName,ultimo:ts},ref=db.collection("chats").doc(uid);try{await ref.update(f)}catch(x){await ref.set(f)}}catch(e){toast("Não consegui enviar a mensagem.")}}
 async function send(){const q=$("#aiq").value.trim();if(!q)return;$("#aiq").value="";
@@ -526,7 +598,7 @@ async function route(){
   const isA=hsh==="#admin";
   if(!isA){document.body.classList.remove("isadmin");unlocked=false;$("#lock").classList.remove("on");return}
   const ok=true;
-  if(!ok||!db){toast("Área restrita: abra o site logado na conta do Claude do dono para usar o painel.");location.hash="";return}
+  if(!ok||!db){toast("Área restrita: senha do administrador necessária.");location.hash="";return}
   if(!unlocked){$("#lock").classList.add("on");$("#lu").focus();return}document.body.classList.add("isadmin");
   if(!cpsub)cpsub=db.collection("coupons").onSnapshot(s=>{coupons=s.docs.map(d=>({id:d.id,...d.data()}));renderCpAdm()},()=>{});
   if(!ksub)ksub=db.collection("clientes").onSnapshot(s=>{clientes=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.t||0)-(a.t||0));renderK()},()=>{});
@@ -604,7 +676,7 @@ function renderLoyalty(){
 function renderMine(){$("#mine").innerHTML=mine.length?mine.map(o=>{const st=o.status==="Novo"?"Aguardando aprovação":o.status;const c=(ST.find(x=>x[0]===st)||ST[0])[1];return `<div class="fi" style="--c:${c}"><div><b>Pedido #${esc(o.id)}</b><small>${esc(o.desc)}</small></div><span class="badge" style="background:${c}">${esc(st)}</span></div>`}).join(""):'<p class="note">Você ainda não fez pedidos.</p>'}
 async function startCustomer(){
  renderLoyalty();renderMine();saveCli();
- if(!db||!user){$("#fmsg").textContent="Entre na sua conta do Claude para usar o cartão fidelidade e acompanhar seus pedidos.";return}
+ if(!db||!user){$("#fmsg").textContent="Cartão fidelidade e pedidos indisponíveis no momento.";return}
  try{const uid=await user.id();
   myUid=uid;renderPoll();db.collection("loyalty").doc(uid).onSnapshot(s=>{loy=s.exists?s.data():{};renderLoyalty()},()=>{});
   db.collection("orders").doc(uid).onSnapshot(s=>{const d=s.exists?s.data():{};mine=Object.entries(d).filter(([k,v])=>k.startsWith("o_")&&v&&!v.deleted).map(([k,v])=>v).sort((a,b)=>(b.criado||"").localeCompare(a.criado||""));renderMine()},()=>{});
@@ -698,7 +770,8 @@ function startPublic(){if(!db)return;
  sub(db.collection("offers"),s=>{offers=s.docs.map(d=>({id:d.id,...d.data()}));showCat();renderOffAdm()});
  sub(db.collection("reviews"),s=>{reviews=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0));renderReviews();renderRevAdm()});
  sub(db.collection("settings").doc("main"),s=>{cfg=s.exists?s.data():{};try{localStorage.setItem("ct_cfg",JSON.stringify(cfg))}catch(e){}applyCfg();showCat();renderCart()});
- sub(db.collection("poll").doc("current"),s=>{poll=s.exists?s.data():null;renderPoll();renderVres()});
+ sub(db.collection("coupons"),s=>{coupons=s.docs.map(d=>({id:d.id,...d.data()}));renderMyCp()});
+  sub(db.collection("poll").doc("current"),s=>{poll=s.exists?s.data():null;renderPoll();renderVres()});
  sub(db.collection("votes"),s=>{votes=s.docs.map(d=>({id:d.id,...d.data()}));renderPoll();renderVres()})}
 // ofertas
 function renderOffers(){const act=offers.filter(o=>new Date(o.fim)>Date.now()).map(o=>({o,p:prods.find(x=>x.id===o.pid)})).filter(x=>x.p);
@@ -717,9 +790,10 @@ function renderCart(){const t=totals();$("#cn").textContent=t.n;
  $("#cartgo").disabled=!t.L.length}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){const p=prods[+b.dataset.add];if(p)addCart(p)}});
 $("#cartl").addEventListener("click",e=>{const id=e.target.dataset?.ci;if(!id)return;const q=+e.target.dataset.q,it=cart.find(x=>x.id===id);if(!it)return;if(q===0)cart=cart.filter(x=>x!==it);else{it.q+=q;if(it.q<1)cart=cart.filter(x=>x!==it)}saveCart()});
-$("#cpa").onclick=async()=>{const code=$("#cpc").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!code)return;if(!db){toast("Cupons funcionam para quem está logado no Claude.");return}
+$("#cpa").onclick=async()=>{const code=$("#cpc").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!code)return;if(!db){toast("Cupons indisponíveis no momento.");return}
  try{const sn=await db.collection("coupons").doc(code).get(),c=sn.exists?sn.data():null;if(!c||c.ativo===false){coupon=null;toast("Cupom inválido ou removido.");renderCart();return}
-  if(c.fim&&c.fim<Date.now()){coupon=null;toast("Esse cupom expirou.");renderCart();return}
+  if(c.who){const dono=await user.id();if(c.who!==dono){coupon=null;toast("Esse cupom é exclusivo de outro cliente.");renderCart();return}}
+   if(c.fim&&c.fim<Date.now()){coupon=null;toast("Esse cupom expirou.");renderCart();return}
   if(c.min&&totals().sub<+c.min){coupon=null;toast("Pedido mínimo de R$ "+money(+c.min)+" para esse cupom.");renderCart();return}
   let uses={};try{const u=await db.collection("cuse").doc(code).get();uses=u.exists?u.data():{}}catch(e){}
   const me=await user.id();if(uses[me]){coupon=null;toast("Você já usou esse cupom.");renderCart();return}
@@ -739,18 +813,18 @@ $("#stars").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" ar
 $("#stars").addEventListener("click",e=>{if(e.target.dataset.s){myStars=+e.target.dataset.s;document.querySelectorAll("#stars button").forEach(b=>b.classList.toggle("on",+b.dataset.s<=myStars))}});
 function renderReviews(){const n=reviews.length,avg=n?reviews.reduce((t,x)=>t+x.nota,0)/n:0;
  $("#rsum").innerHTML=n?`<b class="avg">${avg.toFixed(1).replace(".",",")}</b><span class="rst">${starStr(Math.round(avg))}</span><small>${n} avaliação(ões)</small>`:'<small>Seja o primeiro a avaliar o nosso site.</small>';
- $("#rlist").innerHTML=reviews.slice(0,8).map(x=>`<div class="fi" style="--c:var(--y)"><div><b>${esc(x.nome)} <span class="rst">${starStr(x.nota)}</span></b><small>${esc(x.texto||"")}</small></div></div>`).join("")}
-$("#rsend").onclick=async()=>{if(!db||!cli||!myUid){toast("Entre com sua conta do Claude para avaliar.");return}if(!myStars){toast("Escolha de 1 a 5 estrelas.");return}
- try{await db.collection("reviews").doc(myUid).set({nome:cli.nome,foto:cli.foto||"",nota:myStars,texto:$("#rtx").value.trim().slice(0,400),ts:Date.now()});toast("Obrigado pela sua avaliação ✅")}catch(e){toast("Não consegui enviar a avaliação.")}};
+ $("#rlist").innerHTML=reviews.slice(0,12).map(x=>`<div class="fi" style="--c:var(--y)"><div><b>${esc(x.nome)} <span class="rst">${starStr(x.nota)}</span></b><small>${esc(x.texto||"")}</small>${x.rimg?`<img class="rphoto" src="${esc(x.rimg)}" alt="Foto enviada por ${esc(x.nome)}">`:""}</div></div>`).join("")}
+$("#rsend").onclick=async()=>{if(!db||!cli||!myUid){toast("Avaliações indisponíveis no momento.");return}if(!myStars){toast("Escolha de 1 a 5 estrelas.");return}
+ try{const f=$("#rf").files[0],rimg=f?await toUrl(f,480):((reviews.find(x=>x.id===myUid)||{}).rimg||"");await db.collection("reviews").doc(myUid).set({nome:cli.nome,foto:cli.foto||"",nota:myStars,texto:$("#rtx").value.trim().slice(0,400),rimg,ts:Date.now()});$("#rtx").value="";$("#rf").value="";myStars=0;document.querySelectorAll("#stars button").forEach(b=>b.classList.remove("on"));toast("Obrigado pela sua avaliação ✅")}catch(e){toast("Não consegui enviar a avaliação.")}};
 function renderRevAdm(){if(!$("#rvadm"))return;const n=reviews.length,avg=n?reviews.reduce((t,x)=>t+x.nota,0)/n:0;$("#rvh").textContent="Avaliações ("+n+")"+(n?" · média "+avg.toFixed(1).replace(".",",")+" de 5":"");
- $("#rvadm").innerHTML=n?reviews.map(x=>`<div class="fi" style="--c:var(--y)"><div><b>${esc(x.nome)} <span class="rst">${starStr(x.nota)}</span></b><small>${esc(x.texto||"Sem comentário")}</small></div><button class="btn sm rdl" data-rid="${esc(x.id)}" style="background:var(--r);color:#fff">Excluir</button></div>`).join(""):'<p class="note">Nenhuma avaliação ainda.</p>'}
+ $("#rvadm").innerHTML=n?reviews.map(x=>`<div class="fi" style="--c:var(--y)"><div><b>${esc(x.nome)} <span class="rst">${starStr(x.nota)}</span></b><small>${esc(x.texto||"Sem comentário")}</small>${x.rimg?`<img class="rphoto" src="${esc(x.rimg)}" alt="Foto da avaliação">`:""}</div><button class="btn sm rdl" data-rid="${esc(x.id)}" style="background:var(--r);color:#fff">Excluir</button></div>`).join(""):'<p class="note">Nenhuma avaliação ainda.</p>'}
 $("#rvadm").addEventListener("click",e=>{const id=e.target.dataset?.rid;if(id)sure(e.target,async()=>{try{await db.collection("reviews").doc(id).delete();toast("Avaliação excluída ✅")}catch(x){toast("Não consegui excluir.")}})});
 // votação
 const cntV=k=>votes.filter(v=>poll&&v.poll===poll.id&&v.v===k).length;
 function renderPoll(){const on=poll&&poll.ativa;$("#votacao").style.display=on?"block":"none";if(!on)return;
  const mv=votes.find(v=>v.id===myUid&&v.poll===poll.id),my=mv?mv.v:"",tot=cntV("a")+cntV("b");
  $("#pollc").innerHTML=["a","b"].map(k=>{const o=poll[k],c=cntV(k),pc=tot?Math.round(c/tot*100):0;return `<div class="card pc in" style="--c:var(--p)"><div class="im">${o.img?`<img src="${esc(o.img)}" alt="">`:BLK}</div><div class="in2"><h3>${esc(o.n)}</h3>${my?`<div class="bar"><i style="width:${pc}%"></i></div><small>${pc}% (${c} voto${c===1?"":"s"})</small>`:""}<button class="btn sm" data-vote="${k}" ${my?"disabled":""}>${my===k?"Seu voto":"Votar neste"}</button></div></div>`}).join("")}
-document.addEventListener("click",async e=>{const k=e.target.dataset?.vote;if(!k)return;if(!db||!myUid||!poll){toast("Entre com sua conta do Claude para votar.");return}
+document.addEventListener("click",async e=>{const k=e.target.dataset?.vote;if(!k)return;if(!db||!myUid||!poll){toast("Votação indisponível no momento.");return}
  try{await db.collection("votes").doc(myUid).set({poll:poll.id,v:k,ts:Date.now()});toast("Voto registrado ✅")}catch(x){toast("Não consegui registrar o voto.")}});
 function renderVres(){if(!$("#vres"))return;if(!poll){$("#vres").innerHTML='<p class="note">Nenhuma votação criada ainda.</p>';return}
  const a=cntV("a"),b=cntV("b"),w=a===b?null:(a>b?"a":"b");
@@ -768,7 +842,7 @@ $("#oadd").onclick=async()=>{const p=prods.find(x=>x.id===$("#osel").value),pct=
 $("#olist").addEventListener("click",e=>{const id=e.target.dataset?.oid;if(id)sure(e.target,async()=>{try{await db.collection("offers").doc(id).delete();toast("Oferta removida ✅")}catch(x){toast("Não consegui remover.")}})});
 function renderCpAdm(){if(!$("#clist"))return;$("#clist").innerHTML=coupons.length?coupons.map(c=>`<div class="fi" style="--c:var(--b)"><div><b>${esc(c.id)}</b><small>${esc(cl(c))} de desconto${c.min?" · mín. R$ "+money(+c.min):""}${c.max?" · máx. "+esc(c.max)+" usos":""} · ${c.fim?(c.fim<Date.now()?"expirado":"até "+new Date(c.fim).toLocaleString("pt-BR")):"sem validade"}</small></div><button class="btn sm cdl" data-cpid="${esc(c.id)}" style="background:var(--r);color:#fff">Remover</button></div>`).join(""):'<p class="note">Nenhum cupom ativo.</p>'}
 $("#cadd").onclick=async()=>{const code=$("#ccode").value.trim().toUpperCase(),tipo=$("#ctp").value,v=num($("#cpct").value),h=+$("#chs").value||0;if(!/^[A-Z0-9]{3,20}$/.test(code)||!(v>0)||(tipo==="%"&&(v<1||v>90))){toast("Use um código de 3 a 20 letras/números e um valor válido (máx. 90%).");return}
- try{await db.collection("coupons").doc(code).set({tipo,valor:v,pct:tipo==="%"?Math.round(v):0,fim:h?Date.now()+h*3600000:0,max:+$("#cmx").value||0,min:num($("#cmn").value)||0,ativo:true,t:Date.now()});["#ccode","#cpct","#chs","#cmx","#cmn"].forEach(x=>$(x).value="");toast("Cupom adicionado ✅")}catch(e){toast("Não consegui adicionar o cupom.")}};
+ try{var who=$("#cwho").value||"";await db.collection("coupons").doc(code).set({tipo,valor:v,pct:tipo==="%"?Math.round(v):0,fim:h?Date.now()+h*3600000:0,max:+$("#cmx").value||0,min:num($("#cmn").value)||0,who,ativo:true,t:Date.now()});["#ccode","#cpct","#chs","#cmx","#cmn"].forEach(x=>$(x).value="");toast("Cupom adicionado ✅");window._notif&&_notif("🎟️ Novo cupom",code+" · "+cl({tipo,valor:v,pct:tipo==="%"?Math.round(v):0})+(who?" (exclusivo)":""));}catch(e){toast("Não consegui adicionar o cupom.")}};
 $("#clist").addEventListener("click",e=>{const id=e.target.dataset?.cpid;if(id)sure(e.target,async()=>{try{await db.collection("coupons").doc(id).delete();toast("Cupom removido ✅")}catch(x){toast("Não consegui remover.")}})});
 $("#call").onclick=()=>sure($("#call"),async()=>{try{await Promise.all(coupons.map(c=>db.collection("coupons").doc(c.id).delete()));toast("Cupons removidos ✅")}catch(x){toast("Não consegui remover todos.")}});
 // chat: não lidas (cliente) e voz
@@ -835,22 +909,37 @@ function fillPix(o){const v=parseFloat(String(o.valor||"").replace(/\./g,"").rep
  $("#cpcc").onclick=async()=>{try{await navigator.clipboard.writeText(p)}catch(e){}$("#cpcc").textContent="Copiado!";setTimeout(()=>$("#cpcc").textContent="Copiar Pix Copia e Cola",2000)}}
 function thanks(){const d=document.createElement("div");d.id="thx";d.innerHTML="<div>🎉<br>Obrigado por comprar na CrazyToys!</div>";d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
 let _bg0=null;
+const MOODS={natal:{n:"🎄 Natal",e:["🎄","❄️","🎅","⭐","🎁"]},crianças:{n:"🎈 Dia das Crianças",e:["🎈","🧸","🎨","🍭","⭐"]},black:{n:"🖤 Black Friday",e:["🖤","🏷️","💸","⚡","💎"]},verao:{n:"🏖️ Verão",e:["🏖️","☀️","🌊","🍉","🕶️"]},carnaval:{n:"🎭 Carnaval",e:["🎭","🎊","🪅","🎺","✨"]}};
+const moodOn=()=>cfg.mood&&MOODS[cfg.mood]&&(!cfg.moodfim||cfg.moodfim>Date.now())?cfg.mood:"";
 function applyCfg(){document.body.classList.toggle("dsc",dscOn());
  if(!$("#dscb")){const b=document.createElement("div");b.id="dscb";b.innerHTML="<span>🔥 DESCONTAÇO! Todos os produtos com 10% OFF 🔥 aproveite agora 💥 DESCONTAÇO! Todos os produtos com 10% OFF 🔥</span>";$("#site").insertBefore(b,$("#site").firstChild)}
  {const t="🔥 DESCONTAÇO! Todos os produtos com "+dscP()+"% OFF 🔥 <b class=\"dscbt\"></b> 💥 ";$("#dscb").innerHTML="<span>"+t+t+t+"</span>";let c=$("#dsccd");if(!c){c=document.createElement("section");c.id="dsccd";$("#site").insertBefore(c,$("#dscb").nextSibling)}c.innerHTML=dscOn()&&cfg.dscfim?"<h2>⏳ OFERTA RELÂMPAGO · "+dscP()+"% OFF</h2><div class=\"dsct dscbt\"></div><p>Quando o tempo acabar, os preços voltam ao normal!</p>":"";c.style.display=c.innerHTML?"block":"none"}
- const bg=$("#bgfx");if(bg){if(_bg0===null)_bg0=bg.innerHTML;const em=dscOn()?["🔥","💥","🏷️","💸","⭐"]:null;bg.innerHTML=em?Array.from({length:18},(_,i)=>`<span style="left:${(i*37)%95}%;top:${(i*53)%90}%;animation-delay:${i*.5}s;opacity:.14">${em[i%em.length]}</span>`).join(""):_bg0}
+ const m=moodOn(),biz=!!cfg.biz;
+ document.body.dataset.mood=m||"";document.body.dataset.biz=biz?"1":"";
+ let mb=$("#moodbar");if(!mb){mb=document.createElement("div");mb.id="moodbar";mb.className="moodbar";$("#site").insertBefore(mb,$("#site").firstChild)}
+ const titles=[biz?"💼 Modo negócio":"",m?"🌈 "+MOODS[m].n:""].filter(Boolean);
+ mb.innerHTML=titles.length?`<span>${titles.join(" · ")}</span><small>${biz?"Experiência premium para todos os clientes":"Tema aplicado para todos os clientes"}${m&&cfg.moodfim?" · termina em "+new Date(cfg.moodfim).toLocaleString("pt-BR"):""}</small>`:"";
+ const bg=$("#bgfx");if(bg){if(_bg0===null)_bg0=bg.innerHTML;const em=dscOn()?["🔥","💥","🏷️","💸","⭐"]:(m?MOODS[m].e:(biz?["💼","👑","💎","⭐","🏆"]:null));bg.innerHTML=em?Array.from({length:18},(_,i)=>`<span style="left:${(i*37)%95}%;top:${(i*53)%90}%;animation-delay:${i*.5}s;opacity:.14">${em[i%em.length]}</span>`).join(""):_bg0}
  const t=cfg.prazo?"🕒 Prazo de entrega/retirada: "+cfg.prazo:"";[["#przl",1],["#przc",0],["#przp",1]].forEach(([id,d])=>{const e=$(id);if(e){e.textContent=t;if(d)e.style.display=t?"block":"none"}});
- const b=$("#dscT");if(b)b.textContent=dscOn()?"Desativar Descontaço":"Ativar Descontaço";const i=$("#przI");if(i&&document.activeElement!==i)i.value=cfg.prazo||""}
-async function saveCfg(p){cfg={...cfg,...p};try{localStorage.setItem("ct_cfg",JSON.stringify(cfg))}catch(e){}if(db)try{await db.collection("settings").doc("main").set(cfg)}catch(e){toast("Salvei só neste aparelho. Entre no Claude para valer para todos.")}applyCfg();showCat();renderCart();renderOffers()}
+ const b=$("#dscT");if(b)b.textContent=dscOn()?"Desativar Descontaço":"Ativar Descontaço";const i=$("#przI");if(i&&document.activeElement!==i)i.value=cfg.prazo||"";
+ const bt=$("#bizT");if(bt)bt.textContent=biz?"Desativar modo negócio":"Ativar modo negócio";
+ const mn=$("#moodNow");if(mn)mn.textContent=m?"Tema ativo: "+MOODS[m].n+(cfg.moodfim?" · até "+new Date(cfg.moodfim).toLocaleString("pt-BR"):" · sem prazo"):"Nenhum tema ativo no momento.";
+ document.querySelectorAll("[data-mood-set]").forEach(x=>x.classList.toggle("on",x.dataset.moodSet===m))}
+async function saveCfg(p){cfg={...cfg,...p};try{localStorage.setItem("ct_cfg",JSON.stringify(cfg))}catch(e){}applyCfg();showCat();renderCart();renderOffers();if(db)try{await db.collection("settings").doc("main").set(cfg)}catch(e){toast("Não consegui salvar para todos. Tente de novo.")}}
 $("#dscT").onclick=()=>{if(dscOn()){saveCfg({dsc:false,dscfim:0});toast("Descontaço desligado");return}
  const p=Math.round(+$("#dscp").value||10),ms=((+$("#dsch").value||0)*60+(+$("#dscm").value||0))*60000;if(p<1||p>90){toast("Informe um desconto de 1 a 90%.");return}
  saveCfg({dsc:true,dscp:p,dscfim:ms?Date.now()+ms:0});toast("Descontaço ligado! 🔥");window._notif&&_notif("🔥 Descontaço!",p+"% de desconto em todos os produtos"+(ms?" por tempo limitado!":"!"))};
 $("#przS").onclick=()=>{saveCfg({prazo:$("#przI").value.trim().slice(0,80)});toast("Prazo salvo ✅")};
+$("#bizT").onclick=()=>{const on=!cfg.biz;saveCfg({biz:on});toast(on?"Modo negócio ativado 💼":"Modo negócio desativado");window._notif&&_notif(on?"💼 Modo negócio ativo":"Site restaurado",on?"O site agora está no visual premium.":"O site voltou ao visual original.")};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mood-set]");if(!b)return;const k=b.dataset.moodSet,h=+$("#moodh").value||0;saveCfg({mood:k,moodfim:h?Date.now()+h*3600000:0});toast("Tema "+MOODS[k].n+" ativado para todos 🎉");window._notif&&_notif("🎨 Novo tema na Crazy Toys",MOODS[k].n+" chegou ao site!")});
+$("#moodX").onclick=()=>{saveCfg({mood:"",moodfim:0});toast("Tema removido. Site voltou ao normal.")};
 applyCfg();
 </script>
 <script>
 function fillG(){var e=$("#gwho");if(!e)return;var v=e.value;e.innerHTML='<option value="all">🎁 Todos os clientes</option>'+clientes.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.nome)+' · '+esc(c.tel)+'</option>'}).join("");if(v)e.value=v}
-document.addEventListener("click",function(e){var t=e.target.dataset;if(t&&t.gp)$("#gtx").value=t.gp;if(t&&t.tab==="tabG")fillG()});
+function fillCpWho(){var e=$("#cwho");if(!e)return;var v=e.value;e.innerHTML='<option value="">Todos os clientes</option>'+clientes.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.nome)+' · '+esc(c.tel)+'</option>'}).join("");if(v)e.value=v}
+function renderMyCp(){var e=$("#mycp");if(!e)return;var uid=window._ctLast&&window._ctLast();var mine=coupons.filter(function(c){return !c.who||c.who===uid});e.innerHTML=mine.length?mine.map(function(c){return '<div class="fi" style="--c:var(--b)"><div><b>'+esc(c.id)+' · '+esc(cl(c))+'</b><small>'+(c.who?"Cupom exclusivo para você":"Cupom para todos")+(c.fim?(c.fim<Date.now()?" · expirado":" · até "+new Date(c.fim).toLocaleString("pt-BR")):" · sem validade")+'</small></div></div>'}).join(""):'<p class="note">Seu administrador ainda não enviou cupons.</p>'}
+document.addEventListener("click",function(e){var t=e.target.dataset;if(t&&t.gp)$("#gtx").value=t.gp;if(t&&t.tab==="tabG")fillG();if(t&&t.tab==="tabO")fillCpWho()});
 $("#gsend").onclick=async function(){var w=$("#gwho").value,t=$("#gtx").value.trim();if(!t){toast("Escreva o presente");return}try{await window._ctGift(w==="all"?"all":[w],t);$("#gtx").value="";toast("Presente enviado 🎁")}catch(e){toast("Não consegui enviar o presente.")}};
 setInterval(function(){try{if(!loy||!loy.prizes)return;var g=loy.prizes.filter(function(x){return x.g}),k="ct_gs_"+window._ctLast(),n=+localStorage.getItem(k)||0;if(g.length>n){localStorage.setItem(k,g.length);confete();var d=document.createElement("div");d.id="thx";d.innerHTML="<div>🎁<br>Você ganhou um presente!<br><span style=\"color:#ffd93d\">"+esc(g[g.length-1].p)+"</span></div>";d.onclick=function(){d.remove()};document.body.appendChild(d);setTimeout(function(){d.remove()},6000)}}catch(e){}},3000);
 </script>
@@ -864,8 +953,10 @@ $("#bell").onclick=function(){$("#np").classList.toggle("on");if($("#np").classL
 document.addEventListener("click",function(e){var d=e.target.dataset&&e.target.dataset.ndel;if(d&&db)db.collection("notifs").doc(d).delete();if(e.target.closest&&e.target.closest("#cpcc")){confete();thanks()}});
 $("#nsd").onclick=function(){var t=$("#nti").value.trim(),b=$("#nbo").value.trim();if(!t&&!b){toast("Escreva o aviso.");return}_notif(t||"📢 Aviso",b);$("#nti").value=$("#nbo").value="";toast("Aviso enviado ✅")};
 setInterval(function(){if(!nSub&&db){nSub=true;try{db.collection("notifs").onSnapshot(function(sn){NS=sn.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return b.ts-a.ts});paintN()},function(){})}catch(e){}}},800);
-var lastD=null;setInterval(function(){var on=dscOn();document.querySelectorAll(".dscbt").forEach(function(el){if(on&&cfg.dscfim){var t=Math.max(0,cfg.dscfim-Date.now()),d=t/864e5|0,h=(t%864e5)/36e5|0,m=(t%36e5)/6e4|0,x=(t%6e4)/1e3|0,z=function(n){return String(n).padStart(2,"0")};el.textContent="⏳ "+(d?d+"d ":"")+z(h)+":"+z(m)+":"+z(x)}});
- if(lastD!==null&&lastD!==on){applyCfg();showCat();renderCart();renderOffers()}lastD=on},1000);
+var lastD=null,lastM=null;setInterval(function(){var on=dscOn();document.querySelectorAll(".dscbt").forEach(function(el){if(on&&cfg.dscfim){var t=Math.max(0,cfg.dscfim-Date.now()),d=t/864e5|0,h=(t%864e5)/36e5|0,m=(t%36e5)/6e4|0,x=(t%6e4)/1e3|0,z=function(n){return String(n).padStart(2,"0")};el.textContent="⏳ "+(d?d+"d ":"")+z(h)+":"+z(m)+":"+z(x)}});
+ if(lastD!==null&&lastD!==on){applyCfg();showCat();renderCart();renderOffers()}lastD=on;
+ var mNow=moodOn();if(cfg.mood&&!mNow){cfg.mood="";cfg.moodfim=0;try{localStorage.setItem("ct_cfg",JSON.stringify(cfg))}catch(e){}}
+ if(lastM!==null&&lastM!==mNow){applyCfg();window._notif&&_notif(mNow?"🎨 Tema ativo":"Site normal",mNow?MOODS[mNow].n+" chegou ao site.":"O tema terminou e o site voltou ao normal.")}lastM=mNow},1000);
 </script>
 </body>
 </html>
